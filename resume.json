@@ -162,7 +162,7 @@
                 "AI Factory Lead"
             ],
             "startDate": "2026-10-15",
-            "description": "Setting up an AI Factory across Dentalsoft's Software Development Lifecycle, to bring AI-augmented practices to every stage of software delivery, from specification to production.",
+            "description": "Rolling out an AI Factory **at scale** across Dentalsoft's whole application portfolio: a dozen developers maintaining a broad and heterogeneous set of applications, built up through successive acquisitions. Goal: bring AI-augmented practices to every stage of software delivery, from specification to production.",
             "keywords": [
               "AI Factory",
               "SDLC",
@@ -171,7 +171,7 @@
               "Agentic workflows"
             ],
             "highlights": [
-              "**60+ repositories** planned for onboarding on the AI SDLC, covering Dentalsoft's **20-year software portfolio**",
+              "**Every repository migrated**, not a pilot: **60+ repositories** onboarding on the AI SDLC, covering a **20-year software portfolio**",
               "Designing an **AI Factory** impacting every SDLC layer: **secrets, deployment & run, architecture, development, code reviews, CI/CD, QA & testing, security**",
               "Built a shared **AI harness** made of **skills, rules and hooks**, with a **compound phase** capitalizing learnings from each task back into the harness",
               "Defining **AI tooling, guardrails and best practices** for the engineering teams",
