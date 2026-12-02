@@ -156,7 +156,7 @@
       {{#missions}}
       <article class="entry{{#isLong}} is-long{{/isLong}}" id="{{id}}">
         <div class="entry-when">
-          <span class="when-range num">{{period.startLabel}} – {{period.endLabel}}</span>
+          <span class="when-range num">{{period.startLabel}} - {{period.endLabel}}</span>
           <span class="when-dur num">{{period.duration}}</span>
         </div>
         <div class="entry-body">
@@ -186,7 +186,7 @@
       {{#work}}
       <article class="entry{{#isLong}} is-long{{/isLong}}" id="{{id}}">
         <div class="entry-when">
-          <span class="when-range num">{{period.startLabel}} – {{period.endLabel}}</span>
+          <span class="when-range num">{{period.startLabel}} - {{period.endLabel}}</span>
           <span class="when-dur num">{{period.duration}}</span>
         </div>
         <div class="entry-body">
@@ -216,7 +216,7 @@
       {{#community}}
       <article class="entry{{#isLong}} is-long{{/isLong}}" id="{{id}}">
         <div class="entry-when">
-          <span class="when-range num">{{period.startLabel}} – {{period.endLabel}}</span>
+          <span class="when-range num">{{period.startLabel}} - {{period.endLabel}}</span>
           <span class="when-dur num">{{period.duration}}</span>
         </div>
         <div class="entry-body">

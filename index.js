@@ -306,7 +306,7 @@ function render(resume) {
             left: ((start - minYear) / span * 100).toFixed(2),
             width: Math.max(1.6, (end - start) / span * 100).toFixed(2),
             isCurrent: entry.period.isCurrent,
-            dates: entry.period.startLabel + ' – ' + entry.period.endLabel,
+            dates: entry.period.startLabel + ' - ' + entry.period.endLabel,
             duration: entry.period.duration,
             fullName: entry.name,
             role: entry.role,
