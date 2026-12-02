@@ -144,11 +144,19 @@ a { text-decoration: none; }
 .is-full .content > section { padding-top: 5mm; }
 .is-full #skills { break-inside: auto; }
 .skill-row { break-inside: avoid; }
-/* Print keeps its own intent / skills layout */
-.intent { grid-template-columns: 1fr 1.4fr; }
-.intent-col:first-child .intent-list { grid-template-columns: 1fr; }
-.intent-col:last-child .intent-list { display: grid; columns: auto; }
-.intent-col:last-child .intent-list > li { margin-bottom: 0; }
+/* Intent mirrors the web: "Looking for" as a 3-up band, "What I offer" flows on two columns */
+.intent { grid-template-columns: 1fr; gap: 3.5mm; }
+.intent-col:first-child .intent-list { grid-template-columns: repeat(3, 1fr); column-gap: 6mm; }
+.intent-col:last-child .intent-list { display: block; columns: 2; column-gap: 8mm; }
+.intent-col:last-child .intent-list > li { break-inside: avoid; margin-bottom: 1.6mm; }
+.is-condensed .intent-col:last-child .intent-list > li { margin-bottom: 1mm; }
+/* Pitch panel, sized so the block keeps the same footprint as without it */
+#intent.intent { margin-top: 3mm; padding: 3mm 4mm 1.6mm !important; border-radius: 3mm; gap: 2.5mm; }
+.intent .section-title { margin-bottom: 1.4mm; }
+.is-condensed #intent.intent { margin-top: 1mm; padding: 2.2mm 3mm 1mm !important; gap: 1.8mm; }
+.is-condensed .intent-col:first-child .intent-list { column-gap: 4mm; }
+.is-condensed .intent-col:last-child .intent-list { column-gap: 6mm; }
+.is-condensed .intent .section-title { margin-bottom: 1mm; }
 .skill-grid { grid-template-columns: 1fr; }
 .skill-row { grid-template-columns: 44mm 1fr; column-gap: 5mm; }
 .is-condensed .skill-grid { grid-template-columns: 1fr 1fr; }

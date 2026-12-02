@@ -186,7 +186,15 @@ html { scrollbar-color: var(--rule-strong) transparent; }
   gap: 48px;
   padding-top: 40px !important;
 }
-.intent .section-title { font-size: 20px; margin-bottom: 14px; }
+.intent .section-title { font-size: 20px; margin-bottom: 14px; color: var(--accent-ink); }
+/* The pitch: one tinted panel lifts "Looking for" / "What I offer" off the page */
+#intent.intent {
+  margin-top: 36px;
+  padding: 28px 32px 30px !important;
+  background: var(--accent-wash);
+  border-radius: 14px;
+}
+.intent-list > li strong { color: var(--ink); }
 .intent-list { display: grid; gap: 12px; counter-reset: i; }
 .intent-list > li {
   position: relative;
