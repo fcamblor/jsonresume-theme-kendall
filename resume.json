@@ -44,11 +44,11 @@
     },
     "basics": {
         "name": "Frédéric Camblor",
-        "label": "Lead AI Engineer · Agentic systems, RAG, MCP & Product Engineering",
+        "label": "Lead AI Engineer · AI-powered tooling, Agentic workflows & Product Engineering",
         "image": "https://2.gravatar.com/avatar/d6ce7477c41fbbf9427562ef52e66f46e8cb776ccfb2fe55876813697c5f669c?size=512&d=initials",
         "email": "fred@camblor.fr",
         "phone": "(+33)6 36 00 70 81",
-        "summary": "**20 years building and leading web & mobile products, working closely with business stakeholders.** Now focused on applied AI, agentic systems and engineering transformation, combining hands-on AI engineering with product ownership and cross-team technical leadership.",
+        "summary": "**20 years building products with business stakeholders, now shipping AI-powered tooling for teams, fast.** Internal tools built with AI and used daily, 10 min to half a day from idea to use, AI code reviews, without compromising on architecture and quality. 10 years on CHEP, plus my own SaaS.",
         "location": {
             "city": "Villenave d'Ornon (Bordeaux)",
             "countryCode": "FR",
