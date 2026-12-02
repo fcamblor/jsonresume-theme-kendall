@@ -55,7 +55,7 @@
         <ol>
           <li><a href="#intent">Looking for</a></li>
           <li><a href="#glance">Career at a glance</a></li>
-          <li><a href="#missions">Missions &amp; products</a></li>
+          <li><a href="#missions">Projects &amp; products</a></li>
           <li><a href="#employment">Employment</a></li>
           {{#hasPublications}}<li><a href="#talks">Talks &amp; writing</a></li>{{/hasPublications}}
           <li><a href="#skills">Skills</a></li>
@@ -151,7 +151,7 @@
     </section>
 
     <section class="block" id="missions">
-      <h2 class="section-title">Missions &amp; products</h2>
+      <h2 class="section-title">Projects &amp; products</h2>
       {{#missions}}
       <article class="entry{{#isLong}} is-long{{/isLong}}" id="{{id}}">
         <div class="entry-when">
@@ -203,7 +203,7 @@
             </div>
           </details>
           {{/hasMore}}
-          {{#hasMissions}}<p class="entry-links"><span class="muted">Missions:</span> {{#missions}}<a href="#{{id}}">{{name}}</a>{{/missions}}</p>{{/hasMissions}}
+          {{#hasMissions}}<p class="entry-links"><span class="muted">Projects:</span> {{#missions}}<a href="#{{id}}">{{name}}</a>{{/missions}}</p>{{/hasMissions}}
         </div>
       </article>
       {{/work}}

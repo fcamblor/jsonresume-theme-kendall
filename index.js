@@ -20,7 +20,7 @@ var TYPE_LABELS = {
 var TIMELINE_LEGEND = [
     { type: 'employee', label: 'Employee' },
     { type: 'self-employed', label: 'Self-employed' },
-    { type: 'mission', label: 'Client mission' },
+    { type: 'mission', label: 'Client project' },
     { type: 'product', label: 'Own product' },
     { type: 'training', label: 'Training' },
     { type: 'volunteer', label: 'Volunteer & community' }
@@ -294,7 +294,7 @@ function render(resume) {
     }
     var timelineGroups = [
         { label: 'Employment', rows: work.map(function (w) { return bar(w, 'work'); }) },
-        { label: 'Missions & products', rows: missions.map(function (m) { return bar(m, 'mission'); }) },
+        { label: 'Projects & products', rows: missions.map(function (m) { return bar(m, 'mission'); }) },
         { label: 'Community', rows: community.map(function (c) { return bar(c, 'community'); }) }
     ].filter(function (g) { return g.rows.length; });
     var ticks = [];
