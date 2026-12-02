@@ -3,6 +3,7 @@ var _ = require('lodash');
 var gravatar = require('gravatar');
 var Mustache = require('mustache');
 var { marked } = require('marked');
+var QRCode = require('qrcode');
 
 marked.setOptions({ breaks: true, gfm: true });
 
@@ -50,6 +51,19 @@ var CONDENSED = {
 function md(text) {
     if (!text) return text;
     return marked(text).replace(/<\/?p>/g, '').trim();
+}
+
+// Inline SVG QR code (synchronous, no quiet zone: the layout adds its own spacing).
+function qrSvg(text) {
+    var m = QRCode.create(text, { errorCorrectionLevel: 'L' }).modules;
+    var d = '';
+    for (var r = 0; r < m.size; r++) {
+        for (var c = 0; c < m.size; c++) {
+            if (m.get(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+        }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + m.size + ' ' + m.size +
+        '" shape-rendering="crispEdges" aria-hidden="true"><path d="' + d + '"/></svg>';
 }
 
 function slug(text) {
@@ -318,6 +332,7 @@ function render(resume) {
             name: p.name.replace(/\s*\(Fr\S*ric Camblor\)\s*$/, ''),
             publisher: p.publisher,
             url: p.url,
+            qr: isPdf && p.url ? qrSvg(p.url) : null,
             dateLabel: d ? MONTHS[d.m] + ' ' + d.y : '',
             year: d ? d.y : '',
             summary: isCondensed ? null : md(p.summary),

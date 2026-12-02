@@ -249,6 +249,7 @@
             <p class="pub-title">{{#url}}<a href="{{url}}" target="_blank" rel="noopener">{{/url}}{{name}}{{#url}}</a>{{/url}}</p>
             <p class="pub-meta">{{kind}}<span class="sep">·</span>{{publisher}}</p>
             {{#summary}}<p class="pub-summary">{{{summary}}}</p>{{/summary}}
+            {{#isPdf}}{{#url}}<p class="pub-link"><span class="pub-qr">{{{qr}}}</span><a href="{{url}}">{{url}}</a></p>{{/url}}{{/isPdf}}
           </div>
         </li>
         {{/publications}}
