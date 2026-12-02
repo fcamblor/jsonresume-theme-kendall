@@ -337,9 +337,9 @@
             ],
             "startDate": "2014-01-01",
             "endDate": "2023-11-01",
-            "description": "Full featured app suite designed for carriers & drivers worldwide (EU, US, Australia markets). Made of a Mobile hybrid application, an API Backend and a Desktop backoffice webapp.",
+            "description": "Full featured app suite designed for carriers & drivers **worldwide** (EU, US, Australia markets). Made of a Mobile hybrid application, an API Backend and a Desktop backoffice webapp.",
             "keywords": [
-                "TypeScript", "Apache Cordova", "Angular", "Spring Boot", "Kafka", "Google Cloud Build"
+                "TypeScript", "Java", "Spring Boot", "Angular", "Apache Cordova", "BackboneJS", "Kafka", "JPA", "Mapstruct", "Firebase", "Google Cloud Build", "Bitrise", "Microsoft Azure"
             ],
             "highlights": [
                 "**~4000 daily active users** (as of end 2023)",
@@ -355,9 +355,7 @@
                 "2021: New lightweight app named CICO",
                 "2021: Moved from enterprise store to App Stores",
                 "2023: Introduced Kafka into the backend stack, transitioning to an event-based architecture",
-                "160KLoC of TS + 170KLoC of Java when I handed over the project end of 2023",
-                "Hard skills: Typescript, BackboneJS, Java, Apache Cordova, Spring Boot, Bitrise, Google Cloud Build, Angular, Firebase, Mapstruct, JPA, Kafka, Microsoft Azure"
-            ],
+                "160KLoC of TS + 170KLoC of Java when I handed over the project end of 2023"            ],
             "entity": "4SH"
         },
         {
