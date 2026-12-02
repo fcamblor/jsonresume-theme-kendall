@@ -417,8 +417,18 @@ function render(resume) {
     view.interestsLine = view.interests.join(', ');
 
     var template = fs.readFileSync(__dirname + '/resume.template', 'utf8');
-    return Mustache.render(template, view, {
+    var out = Mustache.render(template, view, {
         skills: fs.readFileSync(__dirname + '/skills.template', 'utf8')
+    });
+    return isPdf ? out : openLinksInNewTab(out);
+}
+
+// Web version: every outgoing link opens in a new tab. In-page anchors, mailto: and tel: are left alone.
+function openLinksInNewTab(html) {
+    return html.replace(/<a\b([^>]*)>/g, function (tag, attrs) {
+        var href = /\bhref="([^"]*)"/.exec(attrs);
+        if (!href || /^(#|mailto:|tel:)/.test(href[1]) || /\btarget=/.test(attrs)) return tag;
+        return '<a' + attrs + ' target="_blank" rel="noopener">';
     });
 }
 
