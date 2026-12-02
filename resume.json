@@ -146,11 +146,35 @@
     ],
     "projects": [
         {
+            "name": "AI Factory @ Dentalsoft",
+            "roles": [
+                "AI Factory Lead"
+            ],
+            "startDate": "2026-10-15",
+            "description": "Setting up an AI Factory across Dentalsoft's Software Development Lifecycle, to bring AI-augmented practices to every stage of software delivery, from specification to production.",
+            "keywords": [
+              "AI Factory",
+              "SDLC",
+              "Claude Code",
+              "AI harness",
+              "Agentic workflows"
+            ],
+            "highlights": [
+              "**60+ repositories** planned for onboarding on the AI SDLC, covering Dentalsoft's **20-year software portfolio**",
+              "Designing an **AI Factory** impacting every SDLC layer: **secrets, deployment & run, architecture, development, code reviews, CI/CD, QA & testing, security**",
+              "Built a shared **AI harness** made of **skills, rules and hooks**, with a **compound phase** capitalizing learnings from each task back into the harness",
+              "Defining **AI tooling, guardrails and best practices** for the engineering teams",
+              "Driving **AI adoption** and developer enablement"
+            ],
+            "entity": "4SH"
+        },
+        {
             "name": "Jarvis @ Ecomicro",
             "roles": [
                 "Senior Technical & AI leader"
             ],
             "startDate": "2026-02-23",
+            "endDate": "2026-10-15",
             "description": "As Tech Lead on the Jarvis project for Ecomicro, we digitalized consumer electronics lifecycle management, covering collection, sorting, refurbishment, and recycling processes at Ecomicro. I focused on scaling a robust, AI-augmented engineering environment while ensuring high code quality and sustainable architecture practices.",
             "keywords": [
               "Kotlin",
@@ -404,17 +428,31 @@
         },
         {
             "name": "Claude Code au quotidien - Gestion des quotas",
-            "publisher": "LinkedIn",
+            "publisher": "DevX blog",
             "releaseDate": "2026-01-01",
-            "url": "https://www.linkedin.com/pulse/claude-code-au-quotidien-g%C3%A9rer-ses-quotas-fr%C3%A9d%C3%A9ric-camblor-hygde/",
+            "url": "https://devx.writizzy.blog/p/gerer-ses-quotas-claude-code",
             "summary": "Sharing strategies to optimize Claude Pro usage by intelligently managing token quotas across multiple accounts to maximize productivity."
         },
         {
             "name": "IA au quotidien - Paralléliser sa production agentique de code",
-            "publisher": "LinkedIn",
+            "publisher": "DevX blog",
             "releaseDate": "2026-02-08",
-            "url": "https://www.linkedin.com/pulse/claude-code-au-quotidien-parall%C3%A9liser-ses-t%C3%A2ches-fr%C3%A9d%C3%A9ric-camblor-jqjpe/",
+            "url": "https://devx.writizzy.blog/p/paralleliser-sa-production-agentique-de-code",
             "summary": "Presenting my paradigm shift from sequential to parallel development by leveraging AI agents, Git worktrees, and Kanban orchestration to significantly accelerate delivery."
+        },
+        {
+            "name": "Un Skill n'est pas une librairie",
+            "publisher": "DevX blog",
+            "releaseDate": "2026-08-11",
+            "url": "https://devx.writizzy.blog/p/un-skill-nest-pas-une-lib",
+            "summary": "Arguing that agent skills should not be distributed and pooled like libraries, but adopted, forked and let diverge as personal tooling: the real value of sharing a skill is the idea it carries."
+        },
+        {
+            "name": "Ma mémoire de travail a un plafond, mon ADE non",
+            "publisher": "DevWithAI",
+            "releaseDate": "2026-11-13",
+            "url": "https://www.youtube.com/watch?v=5LGsguHBnV4",
+            "summary": "Talk on building an Agentic Development Environment (ADE) to offload the developer's limited working memory and orchestrate multiple AI coding agents in parallel."
         }
     ],
   "skills": [
