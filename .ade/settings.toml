@@ -1,0 +1,3 @@
+[scripts.run.deploy]
+command = "./scripts/deploy.sh"
+icon = "rocket"
