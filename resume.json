@@ -242,10 +242,10 @@
             "startDate": "2024-11-15",
             "endDate": "2025-02-01",
             "description": "PoC: can LLMs **extract structured data from company documents** (legal acts, financial statements, scans) at an acceptable cost? The evaluation identified reliability limitations that prevented production deployment at the time.",
-            "keywords": ["LLM", "Vision AI", "Structured Output", "RAG", "pgvector", "LangChain", "LangSmith", "LlamaParse", "GCP", "Vue3"],
+            "keywords": ["LLM", "Vision AI", "Structured Output", "RAG", "Embeddings", "pgvector", "LangChain", "LangSmith", "LlamaParse", "GCP", "Vue3"],
             "highlights": [
                 "**Benchmarked LLMs on quality, cost and latency** (gpt-4o, Claude 3.5, Gemini 1.5, Mistral, LlamaParse)",
-                "Built a cloud **ingestion pipeline** (PDF to image, Vision LLM, **structured JSON output**) with **LLM observability in LangSmith** (tokens, cost, time) and **side-by-side comparison** of model outputs",
+                "Built a cloud **ingestion pipeline** (PDF to image, Vision LLM, **structured JSON output**, **embeddings**) with **LLM observability in LangSmith** (tokens, cost, time) and **side-by-side comparison** of model outputs",
                 "Built a **RAG** (pgvector, LangChain) answering with **cited sources** (<500 ms, <1 cent per question)",
                 "App built with **AI-assisted development** in Windsurf (~70-80% of the code generated)"
             ],
@@ -595,6 +595,7 @@
         "Firebase",
         "Microsoft Azure",
         "AWS",
+        "Kubernetes",
         "GitHub Actions",
         "Bitrise",
         "Sentry"
