@@ -43,9 +43,25 @@ var PDF_FILTERS = {
 
 // Extra trimming for the condensed (2 pages) PDF.
 var CONDENSED = {
-    projectsHide: ['ViteMaDose', 'Training Materials Designer and Trainer at 4SH Learning', 'Cinatis'],
+    projectsHide: ['ViteMaDose', 'Training Materials Designer and Trainer at 4SH Learning', 'Cinatis', 'Marguerite Mobile'],
     workHideSummary: ['4SH', 'DevXWeb (SASU)'],
-    publicationsMax: 0
+    publicationsMax: 0,
+    // Highlights kept per project, by index in its non-dated highlights, chosen for
+    // relevance to AI engineering roles (ATS keywords + impact), not by position.
+    // Projects missing here keep their first highlight only.
+    projectHighlights: {
+        'AI Factory @ Dentalsoft': [0, 1, 2],
+        'Jarvis @ Ecomicro': [2, 3, 4],
+        'AI-Powered Developer Experience Program @ Betclic': [0, 2, 3],
+        'AI PoC @ BeCLM': [0, 1, 2],
+        'Tornade': [0],
+        'Voxxrin 3': [0],
+        'CHEP Carrier Management Suite': []
+    },
+    // Projects whose keyword chips stay visible (they carry ATS keywords).
+    projectKeywords: ['AI Factory @ Dentalsoft', 'Jarvis @ Ecomicro', 'AI-Powered Developer Experience Program @ Betclic', 'AI PoC @ BeCLM'],
+    // Only the most recent project keeps its description.
+    projectLeads: ['AI Factory @ Dentalsoft']
 };
 
 function md(text) {
@@ -271,11 +287,14 @@ function render(resume) {
     }
     if (isCondensed) {
         missions = missions.filter(function (m) { return CONDENSED.projectsHide.indexOf(m.rawName) === -1; });
-        missions.forEach(function (m, i) {
+        missions.forEach(function (m) {
+            var all = m.key.concat(m.extra);
+            var picks = CONDENSED.projectHighlights[m.rawName] || [0];
             hideMore(m);
-            if (i >= 1) { m.lead = null; }
-            if (i >= 3) { m.key = m.key.slice(0, i >= 4 ? 1 : 2); }
-            if (i >= 4) { m.keywords = []; m.hasKeywords = false; }
+            m.key = picks.map(function (i) { return all[i]; }).filter(Boolean);
+            m.hasKey = m.key.length > 0;
+            if (CONDENSED.projectLeads.indexOf(m.rawName) === -1) m.lead = null;
+            if (CONDENSED.projectKeywords.indexOf(m.rawName) === -1) { m.keywords = []; m.hasKeywords = false; }
         });
         work.forEach(function (w) {
             hideHighlights(w);
