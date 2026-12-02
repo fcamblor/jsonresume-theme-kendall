@@ -246,6 +246,9 @@ a { text-decoration: none; }
 /* Full PDF: Employment and Community run full width, one after the other,
    so a page break never splits the columns unevenly */
 .is-full .duo { display: block; }
+/* Employer to projects links are redundant on paper (projects are listed just above);
+   dropping them keeps SQLI from being left alone at the top of a page */
+.is-full #employment .entry-links { display: none; }
 .is-full .duo .entry-when { position: absolute; top: 3.4mm; text-align: right; margin-top: 0; }
 .is-full .duo .entry-title, .is-full .duo .entry-meta { padding-right: 42mm; }
 /* Long entries (CHEP) stay in one piece in the full PDF */
