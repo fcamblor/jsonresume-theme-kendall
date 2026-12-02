@@ -1,3 +1,7 @@
 [scripts.run.deploy]
 command = "./scripts/deploy.sh"
 icon = "rocket"
+
+[scripts.run.compare-online]
+command = "./scripts/compare-online.sh"
+icon = "git-compare"
