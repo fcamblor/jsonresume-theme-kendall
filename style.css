@@ -595,3 +595,8 @@ html { scrollbar-color: var(--rule-strong) transparent; }
 .pop-when { margin-top: 3px; color: var(--paper); }
 .pop-dur { margin-left: 8px; color: color-mix(in srgb, var(--paper) 60%, transparent); }
 .lead { max-width: none; }
+/* Skills grid: let columns shrink instead of overflowing the page */
+.skill-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.skill-row { grid-template-columns: 150px minmax(0, 1fr); }
+.skill-row dd { overflow-wrap: anywhere; }
+.content { min-width: 0; }
