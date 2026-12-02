@@ -387,7 +387,7 @@
             "highlights": [
                 "**Unified frontend** aggregating vaccine slot availability across major booking platforms",
                 "**High-load PWA implementation** handling up to **1.2M daily users** with peaks of **100k+ users per minute**",
-                "**Rapid delivery** of the Chronodose feature within days following national policy changes",
+                "**Chronodose feature shipped in under 2 days**, in sync with President Emmanuel Macron's announcement opening vaccination slots to 18-55 year-olds",
                 "**Product and UX** co-design for a large-scale citizen-facing application",
                 "**Coordination and onboarding** of dozens of open-source volunteer contributors"
             ]
