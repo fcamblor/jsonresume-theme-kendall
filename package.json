@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "gen-html": "npx resume-cli@3.1.2 export resume.html --theme .",
-    "gen-pdf": "RESUME_TARGET=pdf npx resume-cli@3.1.2 export resume.pdf --theme ."
+    "gen-pdf": "RESUME_TARGET=pdf npx resume-cli@3.1.2 export resume.pdf --theme .",
+    "gen-pdf-condensed": "RESUME_TARGET=pdf RESUME_PDF_VARIANT=condensed npx resume-cli@3.1.2 export resume-condensed.pdf --theme .",
+    "gen-all": "npm run gen-html && npm run gen-pdf && npm run gen-pdf-condensed"
   },
   "author": "M. Adam Kendall",
   "license": "MIT",

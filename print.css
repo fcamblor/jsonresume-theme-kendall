@@ -1,115 +1,160 @@
-body {
-  font-size: .95em;
-  -webkit-print-color-adjust: exact;
+@page { size: A4; margin: 13mm 14mm 15mm; }
+
+:root {
+  --fs-body: 8.9pt;
+  --fs-small: 8pt;
+  --fs-micro: 7pt;
+  --lh: 1.42;
+  --when-w: 27mm;
+  --gantt-label-w: 52mm;
+  --paper: #fff;
 }
 
-a[href]:after {
-  content: none !important;
-}
+html { scroll-behavior: auto; }
+body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+a { text-decoration: none; }
 
-.box h2 {
-  break-after: avoid;
-  page-break-after: avoid;
-}
-
-.box.page-break-before {
-  break-before: page;
-  page-break-before: always;
-}
-
-.box.keep-together {
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
-
-blockquote,
-.job,
-.job .job-details,
-#education > li,
-#awards > li,
-.contact-item,
-.list-group,
-.list-group-item,
-.publication,
-.skills,
-.interests {
-  -webkit-column-break-inside: avoid;
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
-
-.job .highlights {
-  break-after: avoid;
-  page-break-after: avoid;
-}
-
-.job.page-break-before {
-  break-before: page;
+.page {
+  max-width: none;
+  padding: 0;
   display: block;
-  page-break-before: always;
 }
 
-.col-sm-5{
-  width: 40%;
-  padding: 0 15px;
-}
+/* Masthead */
+.masthead { padding-bottom: 5mm; column-gap: 6mm; align-items: center; }
+.portrait { width: 22mm; height: 22mm; margin-top: 0; }
+.name { font-size: 27pt; }
+.label { margin-top: 1.5mm; font-size: 10.5pt; }
+.lead { margin-top: 2.5mm; max-width: none; font-size: 12pt; }
 
-.col-sm-7{
-  width: 60%;
-  padding: 0 15px;
+/* Rail becomes a fact band */
+.rail-inner {
+  position: static;
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1.1fr 1.1fr;
+  gap: 3mm 6mm;
+  padding: 4mm 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 7.8pt;
+  line-height: 1.4;
 }
+.rail-block.contact { grid-row: span 2; }
+.rail-title { font-size: 6.6pt; margin-bottom: 1.5mm; }
+.facts { gap: .8mm; }
+.facts > div { grid-template-columns: 15mm 1fr; gap: 2mm; }
+.plain { gap: 1.2mm; }
+.toc, .downloads, .toggle-all { display: none !important; }
 
-.skills .col-sm-offset-1,
-.interests .col-sm-offset-1{
-  margin-top: -10px;
-  margin-bottom: 5px;
-}
+/* Sections */
+.content > section { padding-top: 6mm; }
+.section-title { font-size: 14pt; margin-bottom: 3mm; break-after: avoid; }
+.intent { gap: 8mm; padding-top: 5mm !important; grid-template-columns: 1fr 1.4fr; }
+.intent .section-title { font-size: 11.5pt; margin-bottom: 2mm; }
+.intent-list { gap: 1.6mm; }
+.intent-list > li { padding-left: 3.6mm; }
+.intent-list > li::before { width: 1.4mm; height: 1.4mm; }
+.intent-list .sub { margin-top: 1.2mm; gap: .8mm; }
+.intent-list .sub li { font-size: var(--fs-body); }
 
-#education {
-  margin: 0;
-  margin-bottom: -20px;
-}
-#awards:before,
-#education:before {
-  background: none;
-}
+/* Gantt */
+.glance { break-inside: avoid; }
+.gantt { padding-top: 4.5mm; }
+.gantt-row { height: 3.9mm; font-size: 7.6pt; }
+.gantt-group + .gantt-group { margin-top: 1.4mm; }
+.gantt-group-label { padding: 1mm 0; font-size: 6.4pt; }
+.gantt-bar { top: 1.25mm; height: 1.4mm; }
+.tick span { font-size: 6.6pt; }
 
-#awards .description,
-#education .description,
-.job .details {
-  border: 1px solid #eee;
-}
-.publication,
-.publication .panel-heading,
-.publication .name{
-  margin: 0;
-  padding: 0 5px;
-  border: none;
-}
-.publication .panel-body {
-  padding: 0 10px;
-  margin: 0;
-}
+/* Entries */
+.entry { padding: 3.2mm 0 3.4mm; column-gap: 5mm; break-inside: avoid; }
+.entry.is-long { break-inside: auto; }
+.entry-when { padding-top: .6mm; font-size: 7.6pt; }
+.entry-title { font-size: 11pt; }
+.entry-meta { margin-top: .5mm; }
+.entry-lead { margin-top: 1.5mm; max-width: none; }
+.highlights { margin-top: 1.6mm; gap: .7mm; }
+.highlights li { padding-left: 3.6mm; max-width: none; break-inside: avoid; }
+.highlights li::before { width: 1.6mm; }
+.more { margin-top: 0; }
+.more > summary { display: none; }
+.more-body > .highlights:first-child { margin-top: .7mm; }
+.log { margin: 2mm 0 0 3.6mm; columns: 2; column-gap: 6mm; border-left: 0; }
+.log li { padding: .5mm 0 .5mm 0; grid-template-columns: 9mm 1fr; gap: 1.5mm; font-size: var(--fs-small); break-inside: avoid; }
+.log li::before { display: none; }
+.skill-line { margin: 1.6mm 0 0 3.6mm; gap: 1.2mm; }
+.tags { margin-top: 2mm; gap: 1.2mm; }
+.tag { font-size: 7pt; padding: .7mm 1.5mm; }
+.entry-links { margin-top: 1.6mm; }
 
-.badge {
-  margin: 0;
-}
+/* Publications */
+.pub { padding: 1.8mm 0; column-gap: 5mm; break-inside: avoid; }
+.pub-date { padding-top: .3mm; font-size: 7.6pt; }
+.pub-title { font-size: 9.6pt; }
+.pub-meta { margin-top: 0; }
+.pub-summary { margin-top: .6mm; max-width: none; font-size: var(--fs-small); }
 
-.list-group-item{
-  border: none;
-  margin: 0;
-  padding: 5px 15px;
-}
-.list-group-item:after{
-  content: '';
-  position: absolute;
-  top: 8px;
-  right: 0;
-  left: -1px;
-  height: 0;
-  width: 0;
-  border: solid transparent;
-  border-right-color: #999;
-  border-width: 4px;
-  pointer-events: none;
- }
+/* Skills */
+.skills-wrap, #skills { break-inside: avoid; }
+.skill-level + .skill-level { margin-top: 3mm; }
+.skill-level-title { margin-bottom: 1mm; font-size: 6.6pt; }
+.skill-row { grid-template-columns: 52mm 1fr; column-gap: 5mm; padding: 1.3mm 0; }
+.skill-row dt, .skill-row dd { font-size: var(--fs-small); }
+
+/* Condensed variant: tighter rhythm */
+.is-condensed .content > section { padding-top: 4.5mm; }
+.is-condensed .entry { padding: 2.4mm 0 2.6mm; }
+.is-condensed .tags { margin-top: 1.4mm; }
+.is-condensed .pub { padding: 1.2mm 0; }
+.is-condensed .pub-meta { display: inline; margin-left: 2mm; }
+.is-condensed .pub-title { display: inline; }
+
+/* ---- Compaction: dates move to the top-right, full width for content ---- */
+.entry { display: block; position: relative; }
+.entry-when { position: absolute; top: 3.4mm; right: 0; text-align: right; padding-top: .4mm; display: block; }
+.entry-when .when-dur::before { content: " · "; color: var(--rule-strong); }
+.entry-title, .entry-meta { padding-right: 42mm; }
+.is-condensed .entry-when { top: 2.6mm; }
+
+.section-title::after { content: ""; display: block; height: 28mm; margin-bottom: -28mm; }
+
+.pubs { grid-template-columns: 1fr 1fr; column-gap: 7mm; }
+.pub { display: block; }
+.section-title + .pubs .pub:nth-child(2) { border-top-color: var(--rule-strong); }
+.pub-date { display: block; font-size: 7pt; color: var(--muted); padding: 0; }
+.skill-row { grid-template-columns: 44mm 1fr; }
+.is-condensed .glance { display: none; }
+.is-condensed .pub-date { display: inline; margin-right: 2mm; }
+.is-condensed .skill-grid { grid-template-columns: 1fr 1fr; column-gap: 7mm; }
+.is-condensed .skill-row { grid-template-columns: 30mm 1fr; column-gap: 3mm; padding: 1mm 0; }
+.is-condensed .skill-row dt, .is-condensed .skill-row dd { font-size: 7.4pt; }
+.is-condensed .intent-list { gap: 1mm; }
+.is-condensed .masthead { padding-bottom: 4mm; }
+.is-condensed .rail-inner { padding: 3mm 0; }
+/* Full variant: missions open page 2 (avoids an orphan heading under the timeline) */
+.is-full #missions { break-before: page; padding-top: 0; }
+.pub-date { break-after: avoid; }
+.pubs { display: block; font-size: 0; }
+.pub { display: inline-block; vertical-align: top; width: calc(50% - 3.5mm); font-size: var(--fs-body); }
+.pub:nth-child(odd) { margin-right: 7mm; }
+.gantt-legend { margin-top: 2mm; gap: 1mm 5mm; font-size: 6.6pt; }
+.swatch { width: 4.5mm; height: 1.6mm; }
+.type-pill { padding: .2mm 1.4mm; font-size: 6.4pt; }
+.is-full .pub { padding: 1.3mm 0; }
+.is-full .skill-row { padding: 1mm 0; }
+.is-full .content > section { padding-top: 5mm; }
+.is-full #talks { break-before: page; padding-top: 0; }
+.is-full #skills { break-inside: auto; }
+.skill-row { break-inside: avoid; }
+/* Print keeps its own intent / skills layout */
+.intent { grid-template-columns: 1fr 1.4fr; }
+.intent-col:first-child .intent-list { grid-template-columns: 1fr; }
+.intent-col:last-child .intent-list { display: grid; columns: auto; }
+.intent-col:last-child .intent-list > li { margin-bottom: 0; }
+.skill-grid { grid-template-columns: 1fr; }
+.skill-row { grid-template-columns: 44mm 1fr; column-gap: 5mm; }
+.is-condensed .skill-grid { grid-template-columns: 1fr 1fr; }
+.is-condensed .skill-row { grid-template-columns: 30mm 1fr; column-gap: 3mm; }
+.entry-when { display: block; }
+:root { --gantt-dur-w: 11mm; --gantt-label-w: 46mm; }
+.gantt-dur { font-size: 6.6pt; padding-right: 2.5mm; }
+.gantt-pop { display: none !important; }

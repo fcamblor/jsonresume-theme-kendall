@@ -4,438 +4,406 @@ var gravatar = require('gravatar');
 var Mustache = require('mustache');
 var { marked } = require('marked');
 
-var d = new Date();
-var curyear = d.getFullYear();
+marked.setOptions({ breaks: true, gfm: true });
 
-// Configure marked to not use <p> tags for simple text (inline rendering)
-marked.setOptions({
-    breaks: true,
-    gfm: true
-});
+var INTERACTIVE_URL = 'https://fcamblor.github.io/resume.html';
+var NOW = new Date();
+var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-function markdownToHtml(text) {
-    if (!text) return text;
-    return marked(text).replace(/<\/?p>/g, '');
-}
+// Nature of an entry ("type" field in resume.json); labelled in entry meta and drawn distinctly on the timeline.
+var TYPE_LABELS = {
+    'self-employed': 'Self-employed',
+    'volunteer': 'Volunteer',
+    'product': 'Own SaaS product',
+    'training': 'Training'
+};
+var TIMELINE_LEGEND = [
+    { type: 'employee', label: 'Employee' },
+    { type: 'self-employed', label: 'Self-employed' },
+    { type: 'mission', label: 'Client mission' },
+    { type: 'product', label: 'Own product' },
+    { type: 'training', label: 'Training' },
+    { type: 'volunteer', label: 'Volunteer & community' }
+];
 
+// Number of highlights kept visible before the "more" disclosure.
+var KEY_HIGHLIGHTS = 3;
+
+// Entries trimmed from every PDF export (both variants).
 var PDF_FILTERS = {
     workHide: ['ViteMaDose', 'BDX I/O Conference'],
     workHideHighlights: ['DevXWeb (SASU)'],
     workHideDescAndHighlights: ['SQLI'],
     volunteerHideHighlights: ['BDX I/O Association', 'Devoxx France'],
-    projectsHideDescAndHighlights: ['Voxxrin 3', 'ViteMaDose']
+    projectsHideDescAndHighlights: ['Voxxrin 3', 'ViteMaDose', 'Cinatis']
 };
 
-function stripHighlights(entry) {
-    delete entry.highlights;
-    delete entry.boolHighlights;
-    delete entry.avoidHighlightsPageBreak;
+// Extra trimming for the condensed (2 pages) PDF.
+var CONDENSED = {
+    projectsHide: ['ViteMaDose', 'Training Materials Designer and Trainer at 4SH Learning'],
+    workHideSummary: ['4SH', 'DevXWeb (SASU)'],
+    publicationsMax: 5
+};
+
+function md(text) {
+    if (!text) return text;
+    return marked(text).replace(/<\/?p>/g, '').trim();
 }
 
-function stripDescription(entry) {
-    delete entry.description;
-    delete entry.summary;
-    delete entry.position;
-    delete entry.entity;
+function slug(text) {
+    return String(text).toLowerCase()
+        .normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
-function applyPdfFilters(resumeObject) {
-    if (resumeObject.work) {
-        resumeObject.work = resumeObject.work.filter(function(w) {
-            return PDF_FILTERS.workHide.indexOf(w.name) === -1;
-        });
-        resumeObject.work.forEach(function(w) {
-            if (PDF_FILTERS.workHideHighlights.indexOf(w.name) !== -1) {
-                stripHighlights(w);
-            }
-            if (PDF_FILTERS.workHideDescAndHighlights.indexOf(w.name) !== -1) {
-                stripHighlights(w);
-                stripDescription(w);
-            }
-        });
-    }
-
-    if (resumeObject.volunteer) {
-        resumeObject.volunteer.forEach(function(v) {
-            if (PDF_FILTERS.volunteerHideHighlights.indexOf(v.organization) !== -1) {
-                stripHighlights(v);
-            }
-        });
-    }
-
-    if (resumeObject.projects) {
-        resumeObject.projects.forEach(function(p) {
-            if (PDF_FILTERS.projectsHideDescAndHighlights.indexOf(p.name) !== -1) {
-                stripHighlights(p);
-                stripDescription(p);
-            }
-        });
-    }
-
-    resumeObject.publicationsBool = false;
-    resumeObject.certificatesBool = false;
-
-    if (resumeObject.work && resumeObject.work.length) {
-        resumeObject.work[0].isFirst = true;
-    }
-    if (resumeObject.volunteer && resumeObject.volunteer.length) {
-        resumeObject.volunteer[0].isFirst = true;
-    }
-    if (resumeObject.projects && resumeObject.projects.length) {
-        resumeObject.projects[0].isFirst = true;
-    }
+function parseDate(str) {
+    if (!str) return null;
+    var p = str.split('-');
+    return { y: +p[0], m: p[1] ? +p[1] - 1 : 0, d: p[2] ? +p[2] : 1 };
 }
 
-function getMonth(startDateStr) {
-    switch (startDateStr.substr(5,2)) {
-    case '01':
-        return "January ";
-    case '02':
-        return "February ";
-    case '03':
-        return "March ";
-    case '04':
-        return "April ";
-    case '05':
-        return "May ";
-    case '06':
-        return "June ";
-    case '07':
-        return "July ";
-    case '08':
-        return "August ";
-    case '09':
-        return "September ";
-    case '10':
-        return "October ";
-    case '11':
-        return "November ";
-    case '12':
-        return "December ";
-    }
+function fmtMonth(dt) {
+    return dt ? MONTHS[dt.m] + ' ' + dt.y : 'Present';
 }
 
-function render(resumeObject) {
+function toYearFloat(dt) {
+    var d = dt || { y: NOW.getFullYear(), m: NOW.getMonth(), d: NOW.getDate() };
+    return d.y + d.m / 12 + (d.d - 1) / 365;
+}
 
-    resumeObject.basics.capitalName = resumeObject.basics.name.toUpperCase();
-    if(resumeObject.basics && resumeObject.basics.email) {
-        resumeObject.basics.gravatar = gravatar.url(resumeObject.basics.email, {
-                        s: '200',
-                        r: 'pg',
-                        d: 'mm'
-                    });
-    }
-    if(resumeObject.basics && resumeObject.basics.summary) {
-        resumeObject.basics.summary = markdownToHtml(resumeObject.basics.summary);
-    }
-    if (resumeObject.basics.image || resumeObject.basics.gravatar) {
-        resumeObject.photo = resumeObject.basics.image ? resumeObject.basics.image : resumeObject.basics.gravatar;
-    }
+function duration(start, end) {
+    if (!start) return '';
+    var e = end || { y: NOW.getFullYear(), m: NOW.getMonth() };
+    var months = (e.y - start.y) * 12 + (e.m - start.m);
+    if (months < 1) months = 1;
+    if (months < 12) return months + ' mo';
+    var years = Math.round(months / 6) / 2;
+    return (years % 1 === 0 ? years : years.toFixed(1)) + ' yr' + (years >= 2 ? 's' : '');
+}
 
-    _.each(resumeObject.basics.profiles, function(p){
-        switch(p.network.toLowerCase()) {
-            // special cases
-            case "google-plus":
-            case "googleplus":
-                p.iconClass = "fab fa-google-plus";
-                break;
-            case "flickr":
-            case "flicker":
-                p.iconClass = "fab fa-flickr";
-                break;
-            case "dribbble":
-            case "dribble":
-                p.iconClass = "fab fa-dribbble";
-                break;
-            case "codepen":
-                p.iconClass = "fab fa-codepen";
-                break;
-            case "soundcloud":
-                p.iconClass = "fab fa-soundcloud";
-                break;
-            case "reddit":
-                p.iconClass = "fab fa-reddit";
-                break;
-            case "tumblr":
-            case "tumbler":
-                p.iconClass = "fab fa-tumblr";
-                break;
-            case "stack-overflow":
-            case "stackoverflow":
-                p.iconClass = "fab fa-stack-overflow";
-                break;
-            case "blog":
-            case "rss":
-                p.iconClass = "fas fa-rss";
-                break;
-            case "gitlab":
-                p.iconClass = "fab fa-gitlab";
-                break;
-            case "keybase":
-                p.iconClass = "fas fa-key";
-                break;
-            case "bluesky":
-                p.isBluesky = true;
-                break;
-            default:
-                // try to automatically select the icon based on the name
-                p.iconClass = "fab fa-" + p.network.toLowerCase();
-        }
+function period(entry, startKey, endKey) {
+    var start = parseDate(entry[startKey || 'startDate']);
+    var end = parseDate(entry[endKey || 'endDate']);
+    return {
+        start: start,
+        end: end,
+        startLabel: start ? fmtMonth(start) : '',
+        endLabel: end ? fmtMonth(end) : 'Present',
+        isCurrent: !end,
+        duration: duration(start, end),
+        sortKey: entry[startKey || 'startDate'] || ''
+    };
+}
 
-        if (p.url) {
-            p.text = p.url;
+// Splits raw highlights into: key metrics, a dated log ("2016: ..."),
+// and skill lines ("Hard skills: a, b") rendered as chips.
+function classifyHighlights(highlights) {
+    var plain = [];
+    var log = [];
+    var skillGroups = [];
+    (highlights || []).forEach(function (h) {
+        if (!h) return;
+        var dated = /^(\d{4}):\s*(.*)$/.exec(h);
+        var skills = /^(Hard|Soft) skills:\s*(.*)$/i.exec(h);
+        if (dated) {
+            log.push({ year: dated[1], html: md(dated[2]) });
+        } else if (skills) {
+            skillGroups.push({
+                label: skills[1] + ' skills',
+                items: skills[2].split(/,\s*/).filter(Boolean)
+            });
         } else {
-            p.text = p.network + ": " + p.username;
+            plain.push(md(h));
         }
     });
-
-    if (resumeObject.work && resumeObject.work.length) {
-        resumeObject.workBool = true;
-        _.each(resumeObject.work, function(w){
-            if (w.startDate) {
-                w.startDateYear = (w.startDate || "").substr(0,4);
-                w.startDateMonth = getMonth(w.startDate || "");
-
-            }
-            if(w.endDate) {
-                w.endDateYear = (w.endDate || "").substr(0,4);
-                w.endDateMonth = getMonth(w.endDate || "");
-            } else {
-                w.endDateYear = 'Present'
-            }
-            if (w.summary) {
-                w.summary = markdownToHtml(w.summary);
-            }
-            if (w.highlights) {
-                if (w.highlights[0]) {
-                    if (w.highlights[0] != "") {
-                        w.boolHighlights = true;
-                        w.avoidHighlightsPageBreak = w.highlights.length <= 6;
-                        w.avoidJobPageBreak = w.avoidHighlightsPageBreak;
-                        w.highlights = _.map(w.highlights, function(h) {
-                            return markdownToHtml(h);
-                        });
-                    }
-                }
-            }
-        });
-    }
-
-    if (resumeObject.volunteer && resumeObject.volunteer.length) {
-        resumeObject.volunteerBool = true;
-        _.each(resumeObject.volunteer, function(w){
-            if (w.startDate) {
-                w.startDateYear = (w.startDate || "").substr(0,4);
-                w.startDateMonth = getMonth(w.startDate || "");
-
-            }
-            if(w.endDate) {
-                w.endDateYear = (w.endDate || "").substr(0,4);
-                w.endDateMonth = getMonth(w.endDate || "");
-            } else {
-                w.endDateYear = 'Present'
-            }
-            if (w.summary) {
-                w.summary = markdownToHtml(w.summary);
-            }
-            if (w.highlights) {
-                if (w.highlights[0]) {
-                    if (w.highlights[0] != "") {
-                        w.boolHighlights = true;
-                        w.avoidHighlightsPageBreak = w.highlights.length <= 6;
-                        w.avoidJobPageBreak = w.avoidHighlightsPageBreak;
-                        w.highlights = _.map(w.highlights, function(h) {
-                            return markdownToHtml(h);
-                        });
-                    }
-                }
-            }
-        });
-    }
-
-    if (resumeObject.projects && resumeObject.projects.length) {
-        if (resumeObject.projects[0].name) {
-            resumeObject.projectsBool = true;
-            _.each(resumeObject.projects, function(p){
-                if (p.startDate) {
-                    p.startDateYear = (p.startDate || "").substr(0,4);
-                    p.startDateMonth = getMonth(p.startDate || "");
-
-                }
-                if(p.endDate) {
-                    p.endDateYear = (p.endDate || "").substr(0,4);
-                    p.endDateMonth = getMonth(p.endDate || "");
-                } else {
-                    p.endDateYear = 'Present'
-                }
-                if (p.description) {
-                    p.description = markdownToHtml(p.description);
-                }
-                if (p.summary) {
-                    p.summary = markdownToHtml(p.summary);
-                }
-                if (p.highlights) {
-                    if (p.highlights[0]) {
-                        if (p.highlights[0] != "") {
-                            p.boolHighlights = true;
-                            p.avoidHighlightsPageBreak = p.highlights.length <= 6;
-                            p.avoidJobPageBreak = p.avoidHighlightsPageBreak;
-                            p.highlights = _.map(p.highlights, function(h) {
-                                return markdownToHtml(h);
-                            });
-                        }
-                    }
-                }
-            });
-        }
-    }
-
-    if (resumeObject.education && resumeObject.education.length) {
-        if (resumeObject.education[0].institution) {
-            resumeObject.educationBool = true;
-            _.each(resumeObject.education, function(e){
-                if( !e.area || !e.studyType ){
-                  e.educationDetail = (e.area == null ? '' : e.area) + (e.studyType == null ? '' : e.studyType);
-                } else {
-                  e.educationDetail = e.area + ", "+ e.studyType;
-                }
-                if (e.startDate) {
-                    e.startDateYear = e.startDate.substr(0,4);
-                    e.startDateMonth = getMonth(e.startDate || "");
-                } else {
-                    e.endDateMonth = "";
-                }
-                if (e.endDate) {
-                    e.endDateYear = e.endDate.substr(0,4);
-                    e.endDateMonth = getMonth(e.endDate || "")
-
-                    if (e.endDateYear > curyear) {
-                        e.endDateYear += " (expected)";
-                    }
-                } else {
-                    e.endDateYear = 'Present'
-                    e.endDateMonth = '';
-                }
-                if (e.courses) {
-                    if (e.courses[0]) {
-                        if (e.courses[0] != "") {
-                            e.educationCourses = true;
-                        }
-                    }
-                }
-            });
-        }
-    }
-
-    if (resumeObject.awards && resumeObject.awards.length) {
-        if (resumeObject.awards[0].title) {
-            resumeObject.awardsBool = true;
-            _.each(resumeObject.awards, function(a){
-                a.year = (a.date || "").substr(0,4);
-                a.day = (a.date || "").substr(8,2);
-                a.month = getMonth(a.date || "");
-                if (a.summary) {
-                    a.summary = markdownToHtml(a.summary);
-                }
-            });
-        }
-    }
-
-    if (resumeObject.certificates && resumeObject.certificates.length) {
-        if (resumeObject.certificates[0].name) {
-            resumeObject.certificatesBool = true;
-            _.each(resumeObject.certificates, function(c){
-                c.year = (c.date || "").substr(0,4);
-                c.day = (c.date || "").substr(8,2);
-                c.month = getMonth(c.date || "");
-                if (c.summary) {
-                    c.summary = markdownToHtml(c.summary);
-                }
-            });
-        }
-    }
-
-    if (resumeObject.meta && resumeObject.meta.extras && resumeObject.meta.extras.looking_for && resumeObject.meta.extras.looking_for.items && resumeObject.meta.extras.looking_for.items.length) {
-        resumeObject.meta.extras.looking_for.items = _.map(resumeObject.meta.extras.looking_for.items, function(item) {
-            item.text = markdownToHtml(item.text);
-            if (item.subitems && item.subitems.length) {
-                item.subitems = _.map(item.subitems, function(subitem) {
-                    return markdownToHtml(subitem);
-                });
-            }
-            return item;
-        });
-    }
-
-    if (resumeObject.meta && resumeObject.meta.extras && resumeObject.meta.extras.offering && resumeObject.meta.extras.offering.items && resumeObject.meta.extras.offering.items.length) {
-        resumeObject.meta.extras.offering.items = _.map(resumeObject.meta.extras.offering.items, function(item) {
-            item.text = markdownToHtml(item.text);
-            if (item.subitems && item.subitems.length) {
-                item.subitems = _.map(item.subitems, function(subitem) {
-                    return markdownToHtml(subitem);
-                });
-            }
-            return item;
-        });
-    }
-
-    if (resumeObject.publications && resumeObject.publications.length) {
-        if (resumeObject.publications[0].name) {
-            resumeObject.publicationsBool = true;
-            _.each(resumeObject.publications.reverse(), function(a){
-                a.year = (a.releaseDate || "").substr(0,4);
-                a.day = (a.releaseDate || "").substr(8,2);
-                a.month = getMonth(a.releaseDate || "");
-                if (a.summary) {
-                    a.summary = markdownToHtml(a.summary);
-                }
-            });
-        }
-    }
-
-    if (resumeObject.skills && resumeObject.skills.length) {
-        if (resumeObject.skills[0].name) {
-            resumeObject.skillsBool = true;
-            _.each(resumeObject.skills, function(s){
-                if (s.level) {
-                    s.levelLower = s.level.toLowerCase();
-                }
-            });
-        }
-    }
-
-    if (resumeObject.interests && resumeObject.interests.length) {
-        if (resumeObject.interests[0].name) {
-            resumeObject.interestsBool = true;
-        }
-    }
-
-    if (resumeObject.languages && resumeObject.languages.length) {
-        if (resumeObject.languages[0].language) {
-            resumeObject.languagesBool = true;
-        }
-    }
-
-    if (resumeObject.references && resumeObject.references.length) {
-        if (resumeObject.references[0].name) {
-            resumeObject.referencesBool = true;
-        }
-    }
-
-    resumeObject.isPdfTarget = process.env.RESUME_TARGET === 'pdf';
-
-    if (resumeObject.isPdfTarget) {
-        applyPdfFilters(resumeObject);
-    }
-
-    resumeObject.css = fs.readFileSync(__dirname + "/style.css", "utf-8");
-    resumeObject.printcss = fs.readFileSync(__dirname + "/print.css", "utf-8");
-    var theme = fs.readFileSync(__dirname + '/resume.template', 'utf8');
-    var resumeHTML = Mustache.render(theme, resumeObject);
-
-
-    return resumeHTML;
-};
-module.exports = {
-    render: render
+    return {
+        key: plain.slice(0, KEY_HIGHLIGHTS),
+        extra: plain.slice(KEY_HIGHLIGHTS),
+        log: log,
+        skillGroups: skillGroups
+    };
 }
+
+function buildEntry(raw, opts) {
+    var p = period(raw);
+    var hl = classifyHighlights(raw.highlights);
+    var entry = {
+        id: opts.prefix + '-' + slug(raw.name || raw.organization),
+        type: raw.type || opts.defaultType,
+        typeLabel: TYPE_LABELS[raw.type] || null,
+        name: raw.name || raw.organization,
+        shortName: raw.shortName || raw.name || raw.organization,
+        role: opts.role,
+        entity: raw.entity,
+        url: raw.url,
+        urlLabel: raw.url ? raw.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : null,
+        lead: md(raw.description || raw.summary),
+        period: p,
+        keywords: raw.keywords || [],
+        hasKeywords: !!(raw.keywords && raw.keywords.length),
+        key: hl.key,
+        extra: hl.extra,
+        log: hl.log,
+        hasLog: hl.log.length > 0,
+        skillGroups: hl.skillGroups,
+        moreCount: hl.extra.length + hl.log.length + hl.skillGroups.length
+    };
+    entry.hasKey = entry.key.length > 0;
+    entry.hasMore = entry.moreCount > 0;
+    entry.isLong = (raw.highlights || []).length > 7;
+    return entry;
+}
+
+function hideHighlights(entry) {
+    entry.key = [];
+    entry.hasKey = false;
+    hideMore(entry);
+}
+
+function hideMore(entry) {
+    entry.extra = [];
+    entry.log = [];
+    entry.hasLog = false;
+    entry.skillGroups = [];
+    entry.moreCount = 0;
+    entry.hasMore = false;
+}
+
+function profileText(p) {
+    if (p.username) return p.network.toLowerCase() === 'twitter' ? '@' + p.username : p.username;
+    return p.url;
+}
+
+function itemsHtml(items) {
+    return (items || []).map(function (item) {
+        return {
+            html: md(item.text),
+            subitems: (item.subitems || []).map(md),
+            hasSubitems: !!(item.subitems && item.subitems.length)
+        };
+    });
+}
+
+function render(resume) {
+    var target = process.env.RESUME_TARGET === 'pdf' ? 'pdf' : 'html';
+    var variant = target === 'pdf' && process.env.RESUME_PDF_VARIANT === 'condensed' ? 'condensed' : 'full';
+    var isPdf = target === 'pdf';
+    var isCondensed = variant === 'condensed';
+
+    var basics = resume.basics || {};
+    var extras = (resume.meta && resume.meta.extras) || {};
+
+    // ----- Missions (projects) -----
+    var missions = _.sortBy(resume.projects || [], function (p) { return p.startDate || ''; }).reverse()
+        .map(function (p) {
+            var e = buildEntry(p, { prefix: 'mission', defaultType: 'mission', role: (p.roles || []).join(', ') });
+            e.rawName = p.name;
+            return e;
+        });
+
+    // ----- Employment (work) -----
+    // Volunteer "work" entries are not employment: they are already covered by
+    // their project (ViteMaDose) or community (BDX I/O Association) counterpart.
+    var employment = (resume.work || []).filter(function (w) { return w.type !== 'volunteer'; });
+    var work = _.sortBy(employment, function (w) { return w.startDate || ''; }).reverse()
+        .map(function (w) {
+            var e = buildEntry(w, { prefix: 'work', defaultType: 'employee', role: w.position });
+            e.rawName = w.name;
+            // Missions run for this employer: matching entity, or same name.
+            var shortName = w.name.replace(/\s*\(.*\)\s*$/, '');
+            e.missions = missions.filter(function (m) {
+                return m.entity === w.name || m.entity === shortName || m.rawName === w.name;
+            }).map(function (m) { return { id: m.id, name: m.name }; });
+            e.hasMissions = e.missions.length > 0;
+            return e;
+        });
+
+    // ----- Community (volunteer) -----
+    var community = _.sortBy(resume.volunteer || [], function (v) { return v.startDate || ''; }).reverse()
+        .map(function (v) {
+            var e = buildEntry(v, { prefix: 'community', defaultType: 'volunteer', role: v.position });
+            e.rawName = v.organization;
+            return e;
+        });
+
+    // ----- PDF trimming -----
+    if (isPdf) {
+        work = work.filter(function (w) { return PDF_FILTERS.workHide.indexOf(w.rawName) === -1; });
+        work.forEach(function (w) {
+            if (PDF_FILTERS.workHideHighlights.indexOf(w.rawName) !== -1) hideHighlights(w);
+            if (PDF_FILTERS.workHideDescAndHighlights.indexOf(w.rawName) !== -1) {
+                hideHighlights(w);
+                w.lead = null;
+            }
+        });
+        community.forEach(function (v) {
+            if (PDF_FILTERS.volunteerHideHighlights.indexOf(v.rawName) !== -1) hideHighlights(v);
+        });
+        missions.forEach(function (m) {
+            if (PDF_FILTERS.projectsHideDescAndHighlights.indexOf(m.rawName) !== -1) {
+                hideHighlights(m);
+                m.lead = null;
+            }
+        });
+    }
+    if (isCondensed) {
+        missions = missions.filter(function (m) { return CONDENSED.projectsHide.indexOf(m.rawName) === -1; });
+        missions.forEach(function (m, i) {
+            hideMore(m);
+            if (i >= 2) { m.lead = null; }
+            if (i >= 3) { m.key = m.key.slice(0, 2); }
+        });
+        work.forEach(function (w) {
+            hideMore(w);
+            if (CONDENSED.workHideSummary.indexOf(w.rawName) !== -1) w.lead = null;
+        });
+        community.forEach(function (c) { hideMore(c); c.lead = null; });
+    }
+    // Employer links only point to missions still rendered.
+    var renderedMissionIds = missions.map(function (m) { return m.id; });
+    work.forEach(function (w) {
+        w.missions = w.missions.filter(function (m) { return renderedMissionIds.indexOf(m.id) !== -1; });
+        w.hasMissions = w.missions.length > 0;
+    });
+
+    // ----- Career timeline (Gantt) -----
+    var allDated = [].concat(resume.work || [], resume.projects || [], resume.volunteer || []);
+    var minYear = _.min(allDated.map(function (x) { return parseDate(x.startDate); }).filter(Boolean).map(function (d) { return d.y; }));
+    var maxYear = NOW.getFullYear() + 1;
+    var span = maxYear - minYear;
+    function bar(entry, kind) {
+        var start = toYearFloat(entry.period.start);
+        var end = toYearFloat(entry.period.end);
+        return {
+            id: entry.id,
+            label: entry.shortName,
+            kind: kind,
+            type: entry.type,
+            left: ((start - minYear) / span * 100).toFixed(2),
+            width: Math.max(1.6, (end - start) / span * 100).toFixed(2),
+            isCurrent: entry.period.isCurrent,
+            dates: entry.period.startLabel + ' – ' + entry.period.endLabel,
+            duration: entry.period.duration,
+            fullName: entry.name,
+            role: entry.role,
+            entity: entry.entity,
+            typeName: (_.find(TIMELINE_LEGEND, { type: entry.type }) || {}).label,
+            popEnd: (start - minYear) / span > 0.55
+        };
+    }
+    var timelineGroups = [
+        { label: 'Employment', rows: work.map(function (w) { return bar(w, 'work'); }) },
+        { label: 'Missions & products', rows: missions.map(function (m) { return bar(m, 'mission'); }) },
+        { label: 'Community', rows: community.map(function (c) { return bar(c, 'community'); }) }
+    ].filter(function (g) { return g.rows.length; });
+    var ticks = [];
+    for (var y = Math.ceil(minYear / 2) * 2; y <= maxYear; y += 2) {
+        ticks.push({ year: y, left: ((y - minYear) / span * 100).toFixed(2) });
+    }
+
+    // ----- Publications -----
+    var publications = _.sortBy(resume.publications || [], 'releaseDate').reverse().map(function (p) {
+        var d = parseDate(p.releaseDate);
+        return {
+            name: p.name.replace(/\s*\(Fr\S*ric Camblor\)\s*$/, ''),
+            publisher: p.publisher,
+            url: p.url,
+            dateLabel: d ? MONTHS[d.m] + ' ' + d.y : '',
+            year: d ? d.y : '',
+            summary: isCondensed ? null : md(p.summary),
+            kind: /youtube|slides/.test(p.url || '') ? 'Talk' : 'Article'
+        };
+    });
+    if (isCondensed) publications = publications.slice(0, CONDENSED.publicationsMax);
+
+    // ----- Skills grouped by level -----
+    var levels = [];
+    (resume.skills || []).forEach(function (s) {
+        var level = s.level || 'Other';
+        var group = _.find(levels, { level: level });
+        if (!group) {
+            group = { level: level, skills: [] };
+            levels.push(group);
+        }
+        group.skills.push({ name: s.name, keywords: s.keywords || [] });
+    });
+
+    // ----- Side facts -----
+    var education = (resume.education || []).map(function (e) {
+        var start = parseDate(e.startDate);
+        var end = parseDate(e.endDate);
+        var years = [start && start.y, end && end.y].filter(Boolean);
+        return {
+            institution: e.institution,
+            studyType: e.studyType,
+            area: e.area,
+            years: years.length ? Math.max.apply(null, years) : ''
+        };
+    });
+    var certificates = (resume.certificates || []).map(function (c) {
+        var d = parseDate(c.date);
+        return { name: c.name, issuer: c.issuer, url: c.url, dateLabel: d ? MONTHS[d.m] + ' ' + d.y : '' };
+    });
+
+    var location = basics.location || {};
+    var view = {
+        isPdf: isPdf,
+        isHtml: !isPdf,
+        isCondensed: isCondensed,
+        variantClass: isPdf ? 'is-pdf is-' + variant : 'is-screen',
+        interactiveUrl: INTERACTIVE_URL,
+        interactiveUrlLabel: INTERACTIVE_URL.replace(/^https?:\/\//, ''),
+        name: basics.name,
+        label: basics.label,
+        lead: md(basics.summary),
+        photo: basics.image || (basics.email ? gravatar.url(basics.email, { s: '200', r: 'pg', d: 'mm' }) : null),
+        email: basics.email,
+        phone: basics.phone,
+        phoneHref: basics.phone ? basics.phone.replace(/[^\d+]/g, '') : null,
+        url: basics.url,
+        locationLine: [location.city, location.region ? location.region.replace(/^\(.*?\)\s*/, '') : null].filter(Boolean).join(', '),
+        locationNote: (location.region && /^\((.*?)\)/.exec(location.region) || [])[1],
+        profiles: (basics.profiles || []).map(function (p) {
+            return { network: p.network === 'Twitter' ? 'X' : p.network, url: p.url, text: profileText(p) };
+        }),
+        lookingFor: itemsHtml(extras.looking_for && extras.looking_for.items),
+        offering: itemsHtml(extras.offering && extras.offering.items),
+        missions: missions,
+        work: work,
+        community: community,
+        hasCommunity: community.length > 0,
+        timeline: { groups: timelineGroups, ticks: ticks, legend: TIMELINE_LEGEND },
+        publications: publications,
+        hasPublications: publications.length > 0,
+        skillLevels: levels,
+        education: education,
+        certificates: certificates,
+        hasCertificates: certificates.length > 0,
+        languages: resume.languages || [],
+        interests: (resume.interests || []).map(function (i) { return i.name; }),
+        hasInterests: !!(resume.interests && resume.interests.length),
+        css: fs.readFileSync(__dirname + '/style.css', 'utf-8'),
+        printcss: fs.readFileSync(__dirname + '/print.css', 'utf-8'),
+        js: isPdf ? '' : fs.readFileSync(__dirname + '/resume.client.js', 'utf-8')
+    };
+    view.interestsLine = view.interests.join(', ');
+
+    var template = fs.readFileSync(__dirname + '/resume.template', 'utf8');
+    return Mustache.render(template, view);
+}
+
+module.exports = {
+    render: render,
+    pdfRenderOptions: {
+        mediaType: 'print',
+        format: 'A4',
+        printBackground: true,
+        preferCSSPageSize: true,
+        displayHeaderFooter: true,
+        headerTemplate: '<span></span>',
+        footerTemplate:
+            '<div style="width:100%;padding:0 14mm;font:7px/1 Helvetica,Arial,sans-serif;color:#7a7f8a;display:flex;justify-content:space-between;">' +
+            '<span>Frédéric Camblor · Resume · web version: ' + INTERACTIVE_URL.replace(/^https?:\/\//, '') + '</span>' +
+            '<span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'
+    }
+};
