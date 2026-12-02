@@ -146,13 +146,13 @@
         {
             "name": "SQLI",
             "type": "employee",
-            "position": "J2EE Tech Lead & Trainer",
+            "position": "J2EE Tech Lead (Service Center) & Trainer",
             "startDate": "2006-10-01",
             "endDate": "2011-07-07",
             "summary": "Participation in pre-sales and then in the launch of the Bordeaux Service Center, which increased the Bordeaux agency's workforce from 15 people when I arrived in 2006 to more than 75 people when I left in 2011. Support for teams at the Bordeaux Service Center, particularly on projects for La Banque Postale.",
             "url": "https://www.sqli.com/",
             "highlights": [
-                "Contributed to the **Service Center creation**",
+                "One of the **tech leads of the Service Center**, contributing to its creation",
                 "Worked for La Banque Postale, Bordeaux Metropole, Lectra",
                 "**Trainer** on multiple courses: Maven, Java, J2EE, Git, Liferay"
             ]
@@ -351,7 +351,7 @@
                 "Grew from **sole engineer to a 10-15 people team** (with 6-7 full time devs during peaks)",
                 "2014: Bootstrapped the initial Carrier Mobile App for materials tracking (pick & drop)",
                 "2016: Creation of a backend monolith bridging with other CHEP Services (SAP, TMS, CRM, EAI)",
-                "2016: 16KLoC codebase incrementally migrated to Typescript",
+                "2016: 16KLoC mobile app codebase incrementally migrated to Typescript",
                 "2017: Backoffice app creation for CHEP Operators",
                 "2018: Industrialised release processes with docker builds in Google Cloud Build and Bitrise",
                 "2020: New TMS integration: Blueyonder",
