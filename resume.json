@@ -104,7 +104,7 @@
                 "**Self-funded** DevXWeb SASU",
                 "**Architect** of business model: licensing, pricing, and revenue streams for Voxxrin SaaS",
                 "Full entrepreneurial **ownership**: product strategy, technical roadmap, market positioning",
-                "Led transition from side project to commercial product with **sustainable revenue**",
+                "Led transition from side project to a **commercial product** used by conferences",
                 "Manage all **business operations**: finance, contracts, customer relations, product planning"
             ]
         },
@@ -118,7 +118,7 @@
             "url": "https://vitemadose.covidtracker.fr/",
             "highlights": [
                 "Regular peaks in traffic exceeding **1.2 million daily unique users**",
-                "Peaks at **100k users/minutes**",
+                "Peaks at **100k users/minute**",
                 "Hard skills: Typescript, vite, lit-element",
                 "Soft skills: Compromise Agreements, Open-source development"
             ]
@@ -126,9 +126,9 @@
         {
             "name": "BDX I/O Conference",
             "type": "volunteer",
-            "position": "Founder and President",
-            "startDate": "2013-09-01",
-            "endDate": "2017-01-01",
+            "position": "Co-founder and President",
+            "startDate": "2013-11-01",
+            "endDate": "2016-12-01",
             "summary": "Launch and organization of the BDX I/O conference for developers in the Bordeaux region.",
             "url": "https://www.bdxio.fr",
             "highlights": [
@@ -312,11 +312,11 @@
             "roles": [
                 "Tech Lead"
             ],
-            "startDate": "2015-01-01",
+            "startDate": "2014-01-01",
             "endDate": "2023-11-01",
             "description": "Full featured app suite designed for carriers & drivers worldwide (EU, US, Australia markets). Made of a Mobile hybrid application, an API Backend and a Desktop backoffice webapp.",
             "keywords": [
-                "React Native", "Expo", "EAS", "Realm Database", "Zustand"
+                "TypeScript", "Apache Cordova", "Angular", "Spring Boot", "Kafka", "Google Cloud Build"
             ],
             "highlights": [
                 "**~4000 daily single users** (as of end 2023)",
@@ -332,7 +332,7 @@
                 "2021: New lightweight app named CICO",
                 "2021: Moved from enterprise store to App Stores",
                 "2023: Introduced Kafka into the backend stack, transitioning to an event-based architecture",
-                "160KLoC of TS + 170KLoC of Java when I handed over the project in 2024",
+                "160KLoC of TS + 170KLoC of Java when I handed over the project end of 2023",
                 "Hard skills: Typescript, BackboneJS, Java, Apache Cordova, Spring Boot, Bitrise, Google Cloud Build, Angular, Firebase, Mapstruct, JPA, Kafka, Microsoft Azure"
             ],
             "entity": "4SH"
@@ -375,7 +375,7 @@
     "volunteer": [
         {
             "organization": "BDX I/O Association",
-            "position": "Co-creator of the BDX I/O conference for developers in Bordeaux",
+            "position": "Co-founder and President of the BDX I/O conference for developers in Bordeaux",
             "startDate": "2013-11-01",
             "endDate": "2016-12-01",
             "summary": "Led volunteer team to organize and scale a successful tech conference in Bordeaux, managing logistics, budget, marketing, and attendee experience from 256 to 800+ attendees",
@@ -391,9 +391,9 @@
             "organization": "Devoxx France",
             "position": "Member of the Devoxx France talks selection committee",
             "startDate": "2019-12-01",
-            "summary": "Reviewed 1000+ talk proposals annually for Devoxx France, contributing to community engagement, technical discussions, and incremental UX improvements of the CFP tool.",
+            "summary": "Member of the committee selecting talks among 1000+ proposals each year for Devoxx France, contributing to community engagement, technical discussions, and incremental UX improvements of the CFP tool.",
             "highlights": [
-                 "**Reviewed over 1000 talk proposals** each year, ensuring high-quality content selection",
+                 "**Selection committee handling 1000+ talk proposals** each year, ensuring high-quality content selection",
                  "**Engaged with the French and international developer community** on current technical challenges",
                  "Provided feedback and **improvements to the CFP platform** to enhance user experience",
                  "Actively participated in knowledge sharing and trend spotting within the community",
@@ -420,8 +420,8 @@
             "institution": "Université Bordeaux I",
             "area": "Software Development",
             "studyType": "Bachelor",
-            "startDate": "2003-09-01",
-            "endDate": "2001-09-01"
+            "startDate": "2001-09-01",
+            "endDate": "2003-09-01"
         }
     ],
     "awards": [
