@@ -40,9 +40,9 @@ var PDF_FILTERS = {
 
 // Extra trimming for the condensed (2 pages) PDF.
 var CONDENSED = {
-    projectsHide: ['ViteMaDose', 'Training Materials Designer and Trainer at 4SH Learning'],
+    projectsHide: ['ViteMaDose', 'Training Materials Designer and Trainer at 4SH Learning', 'Cinatis'],
     workHideSummary: ['4SH', 'DevXWeb (SASU)'],
-    publicationsMax: 5
+    publicationsMax: 2
 };
 
 function md(text) {
@@ -250,14 +250,16 @@ function render(resume) {
         missions = missions.filter(function (m) { return CONDENSED.projectsHide.indexOf(m.rawName) === -1; });
         missions.forEach(function (m, i) {
             hideMore(m);
-            if (i >= 2) { m.lead = null; }
+            if (i >= 1) { m.lead = null; }
             if (i >= 3) { m.key = m.key.slice(0, 2); }
+            if (i >= 4) { m.keywords = []; m.hasKeywords = false; }
         });
         work.forEach(function (w) {
-            hideMore(w);
+            hideHighlights(w);
             if (CONDENSED.workHideSummary.indexOf(w.rawName) !== -1) w.lead = null;
         });
-        community.forEach(function (c) { hideMore(c); c.lead = null; });
+        // Community is summarized in "What I offer" (DevoxxFR, BDX I/O, JUG): dropped to fit 2 pages.
+        community = [];
     }
     // Employer links only point to missions still rendered.
     var renderedMissionIds = missions.map(function (m) { return m.id; });
