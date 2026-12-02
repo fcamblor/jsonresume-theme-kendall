@@ -193,3 +193,21 @@ a { text-decoration: none; }
 .is-condensed .section-title { margin-bottom: 2mm; font-size: 13pt; }
 .is-condensed .highlights { margin-top: 1mm; gap: .4mm; }
 .is-condensed .tags { margin-top: 1mm; }
+/* Avoid orphan tag rows / highlights at page breaks */
+.tags, .more, .highlights { break-before: avoid; }
+.tags { break-inside: avoid; }
+.is-condensed .entry { break-inside: avoid; }
+/* Condensed: Employment and Community side by side */
+.is-condensed .duo { display: grid; grid-template-columns: 1fr 1fr; column-gap: 7mm; break-inside: avoid; }
+.is-condensed .duo .entry-title, .is-condensed .duo .entry-meta { padding-right: 0; }
+.is-condensed .duo .entry-when { position: static; text-align: left; margin-top: .3mm; }
+/* Keywords sit right under the role line in print: no orphan tag row after a page break */
+.entry-body { display: flex; flex-direction: column; }
+.entry-body > .tags { order: -1; margin-top: 1.2mm; }
+.entry-body > .entry-title { order: -3; }
+.entry-body > .entry-meta { order: -2; }
+/* Employment and Community side by side in both PDFs */
+.duo { display: grid; grid-template-columns: 1fr 1fr; column-gap: 7mm; }
+.duo .entry-title, .duo .entry-meta { padding-right: 0; }
+.duo .entry-when { position: static; text-align: left; margin-top: .3mm; }
+.is-full .skill-row { padding: .6mm 0; } .is-full .pub { padding: 1mm 0; }

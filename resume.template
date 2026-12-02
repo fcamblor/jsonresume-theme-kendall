@@ -179,6 +179,7 @@
       {{/missions}}
     </section>
 
+    <div class="duo">
     <section class="block" id="employment">
       <h2 class="section-title">Employment</h2>
       {{#work}}
@@ -207,6 +208,35 @@
       </article>
       {{/work}}
     </section>
+
+    {{#hasCommunity}}
+    <section class="block" id="community">
+      <h2 class="section-title">Community</h2>
+      {{#community}}
+      <article class="entry{{#isLong}} is-long{{/isLong}}" id="{{id}}">
+        <div class="entry-when">
+          <span class="when-range num">{{period.startLabel}} – {{period.endLabel}}</span>
+          <span class="when-dur num">{{period.duration}}</span>
+        </div>
+        <div class="entry-body">
+          <h3 class="entry-title">{{name}}</h3>
+          <p class="entry-meta">{{#typeLabel}}<span class="type-pill type-{{type}}">{{typeLabel}}</span>{{/typeLabel}}{{role}}</p>
+          {{#lead}}<p class="entry-lead">{{{lead}}}</p>{{/lead}}
+          {{#hasKey}}<ul class="highlights">{{#key}}<li>{{{.}}}</li>{{/key}}</ul>{{/hasKey}}
+          {{#hasMore}}
+          <details class="more"{{#isPdf}} open{{/isPdf}}>
+            <summary><span class="more-open">{{moreCount}} more details</span><span class="more-close">Hide details</span></summary>
+            <div class="more-body">
+              {{#extra.length}}<ul class="highlights">{{#extra}}<li>{{{.}}}</li>{{/extra}}</ul>{{/extra.length}}
+            </div>
+          </details>
+          {{/hasMore}}
+        </div>
+      </article>
+      {{/community}}
+    </section>
+    {{/hasCommunity}}
+    </div>
 
     {{#hasPublications}}
     <section class="block" id="talks">
@@ -238,33 +268,6 @@
       {{/skillLevels}}
     </section>
 
-    {{#hasCommunity}}
-    <section class="block" id="community">
-      <h2 class="section-title">Community</h2>
-      {{#community}}
-      <article class="entry{{#isLong}} is-long{{/isLong}}" id="{{id}}">
-        <div class="entry-when">
-          <span class="when-range num">{{period.startLabel}} – {{period.endLabel}}</span>
-          <span class="when-dur num">{{period.duration}}</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">{{name}}</h3>
-          <p class="entry-meta">{{#typeLabel}}<span class="type-pill type-{{type}}">{{typeLabel}}</span>{{/typeLabel}}{{role}}</p>
-          {{#lead}}<p class="entry-lead">{{{lead}}}</p>{{/lead}}
-          {{#hasKey}}<ul class="highlights">{{#key}}<li>{{{.}}}</li>{{/key}}</ul>{{/hasKey}}
-          {{#hasMore}}
-          <details class="more"{{#isPdf}} open{{/isPdf}}>
-            <summary><span class="more-open">{{moreCount}} more details</span><span class="more-close">Hide details</span></summary>
-            <div class="more-body">
-              {{#extra.length}}<ul class="highlights">{{#extra}}<li>{{{.}}}</li>{{/extra}}</ul>{{/extra.length}}
-            </div>
-          </details>
-          {{/hasMore}}
-        </div>
-      </article>
-      {{/community}}
-    </section>
-    {{/hasCommunity}}
 
   </main>
 </div>

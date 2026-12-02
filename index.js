@@ -42,7 +42,7 @@ var PDF_FILTERS = {
 var CONDENSED = {
     projectsHide: ['ViteMaDose', 'Training Materials Designer and Trainer at 4SH Learning', 'Cinatis'],
     workHideSummary: ['4SH', 'DevXWeb (SASU)'],
-    publicationsMax: 2
+    publicationsMax: 0
 };
 
 function md(text) {
@@ -258,8 +258,7 @@ function render(resume) {
             hideHighlights(w);
             if (CONDENSED.workHideSummary.indexOf(w.rawName) !== -1) w.lead = null;
         });
-        // Community is summarized in "What I offer" (DevoxxFR, BDX I/O, JUG): dropped to fit 2 pages.
-        community = [];
+        community.forEach(function (c) { hideHighlights(c); c.lead = null; });
     }
     // Employer links only point to missions still rendered.
     var renderedMissionIds = missions.map(function (m) { return m.id; });
