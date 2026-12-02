@@ -18,13 +18,13 @@
             "offering": {
                 "items": [
                     {
-                        "text": "**AI at scale**: AI Factory over **60+ repos**, AI DevX for **600+ devs**"
+                        "text": "**AI at scale**: AI Factory rollout on **60+ repos**, AI DevEx for **600+ devs**"
                     },
                     {
                         "text": "**Influence without authority**: led 4SH's **~50-dev** community, **DevoxxFR** CFP committee since 2019"
                     },
                     {
-                        "text": "**Fast shipping**: AI-built tools in daily use, **10 min to 1 day** from idea to use"
+                        "text": "**Fast shipping**: AI-built tools, **10 min to 1 day** from idea to use"
                     },
                     {
                         "text": "**Large-scale delivery**: **BDX I/O** co-founder, ViteMaDose (**1.2M daily users**), Voxxrin SaaS, **10-year** CHEP product"
@@ -35,7 +35,7 @@
                             "**Fully agentic since Sep. 2025**: no hand-written code, no compromise on architecture and quality",
                             "**Agentic engineering**: workflows, AI harness, context engineering, AI code reviews, assistant benchmarking, MCP, RAG",
                             "**Fullstack TS**: JS/TS trainings, Angular/React/Vue3, production mobile apps (iOS & Android), NestJS",
-                            "**Strong JVM** background: former JUG Leader"
+                            "**JVM expertise**: Java, Kotlin, Spring"
                         ]
                     }
                 ]
@@ -48,7 +48,7 @@
         "image": "https://2.gravatar.com/avatar/d6ce7477c41fbbf9427562ef52e66f46e8cb776ccfb2fe55876813697c5f669c?size=512&d=initials",
         "email": "fred@camblor.fr",
         "phone": "(+33)6 36 00 70 81",
-        "summary": "**20 years building and leading web & mobile products, close to business stakeholders.** Now making engineering teams effective with AI agents, and shipping AI-built tools people actually use.",
+        "summary": "**20 years building and leading software products, working closely with business stakeholders.** Now focused on applied AI, agentic systems and engineering transformation, combining hands-on AI engineering with product ownership and cross-team technical leadership.",
         "location": {
             "city": "Villenave d'Ornon (Bordeaux)",
             "countryCode": "FR",
@@ -174,9 +174,9 @@
               "Agentic workflows"
             ],
             "highlights": [
-              "**Portfolio-wide, not a pilot**: onboarding of **60+ repos** on the AI SDLC just started",
+              "**Portfolio-wide, not a pilot**: initiated AI SDLC rollout across **60+ repositories**",
               "Designing an **AI Factory** impacting every SDLC layer: **development, code reviews, CI/CD, QA & testing, deployment & run, secrets & security, architecture**",
-              "Built a shared **AI harness** made of **skills, rules, hooks, MCP connectors and a knowledge base**, with a **compound phase** capitalizing learnings from each task back into the harness",
+              "Built a shared **AI harness** made of **skills, rules, hooks, MCP connectors and a knowledge base**, with a **compound phase** capturing and reusing lessons learned from each task in the harness",
               "Defining **AI tooling, guardrails and best practices** for the engineering teams",
               "Driving **AI adoption** and developer enablement"
             ],
@@ -185,7 +185,7 @@
         {
             "name": "Jarvis @ Ecomicro",
             "roles": [
-                "Senior Technical & AI leader"
+                "Technical Lead, AI Engineering"
             ],
             "startDate": "2026-02-23",
             "endDate": "2026-10-15",
@@ -296,7 +296,7 @@
             "name": "Tornade",
             "type": "selfware",
             "roles": [
-                "Creator"
+                "Creator, personal engineering tool"
             ],
             "startDate": "2026-10-01",
             "description": "Selfware (software built for my own use): my own Agentic Development Environment (ADE), built since mid-October 2026 and used daily for my own work since end of October 2026. Not public yet.",
@@ -314,7 +314,7 @@
             "name": "Voxxrin 3",
             "type": "product",
             "roles": [
-                "Solution Architect and Implementor"
+                "Founder & Product Engineer"
             ],
             "startDate": "2023-04-01",
             "description": "Voxxrin is a conference companion SaaS, providing a good experience when attending a conference (scheduling, favorites management, gathering feedback for speakers..)",
@@ -340,7 +340,7 @@
             ],
             "startDate": "2014-01-01",
             "endDate": "2023-11-01",
-            "description": "Full featured app suite designed for carriers & drivers **worldwide** (EU, US, Australia markets). Made of a Mobile hybrid application, an API Backend and a Desktop backoffice webapp.",
+            "description": "Full-featured application suite designed for carriers & drivers **worldwide** (EU, US, Australia markets). Made of a Mobile hybrid application, an API Backend and a Desktop backoffice webapp.",
             "keywords": [
                 "TypeScript", "Java", "Spring Boot", "Angular", "Apache Cordova", "BackboneJS", "Kafka", "JPA", "Mapstruct", "Firebase", "Google Cloud Build", "Bitrise", "Microsoft Azure"
             ],
