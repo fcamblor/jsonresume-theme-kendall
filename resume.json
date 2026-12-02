@@ -467,7 +467,10 @@
       "level": "Specialist",
       "keywords": [
         "Git",
-        "Build automation"
+        "Build automation",
+        "CI/CD",
+        "Github Actions",
+        "Dagger"
       ]
     },
     {
@@ -496,14 +499,14 @@
       "name": "AI",
       "level": "Specialist",
       "keywords": [
-        "Claude Code",
+        "Claude Code", "Codex",
         "AI tooling", "Worktrees",
         "Harness engineering",
         "Context engineering",
         "Prompt engineering",
         "DevX AI",
         "Parallelization",
-        "Vibe-kanban", "Serena", "RTK",
+        "Vibe-kanban", "Conductor", "Serena", "RTK",
         "RAG"
       ]
     },
