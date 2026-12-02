@@ -41,7 +41,12 @@ a { text-decoration: none; }
 .rail-block.contact { grid-row: span 2; }
 .rail-title { font-size: 6.6pt; margin-bottom: 1.5mm; }
 .facts { gap: .8mm; }
-.facts > div { grid-template-columns: 15mm 1fr; gap: 2mm; }
+/* Label and value share one line box (not two grid columns) so text extractors
+   (ATS parsers, pdftotext) read "Email fred@..." as a pair instead of two blocks. */
+.facts > div { display: block; }
+.facts dt { display: inline; }
+.facts dt::after { content: ":"; }
+.facts dd { display: inline; margin-left: .8mm; }
 .plain { gap: 1.2mm; }
 .toc, .downloads, .toggle-all { display: none !important; }
 
