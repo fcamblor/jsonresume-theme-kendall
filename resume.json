@@ -40,17 +40,22 @@
     },
     "basics": {
         "name": "Frédéric Camblor",
-        "label": "Senior Fullstack AI Engineer on Web/Mobile apps",
+        "label": "Software Engineer & Technical Leader · AI, DevEx & Product Engineering",
         "image": "https://2.gravatar.com/avatar/d6ce7477c41fbbf9427562ef52e66f46e8cb776ccfb2fe55876813697c5f669c?size=512&d=initials",
         "email": "fred@camblor.fr",
         "phone": "(+33)6 36 00 70 81",
-        "summary": "**Full-stack AI engineer delivering high-impact web & mobile apps with strong product & UX focus**",
+        "summary": "**20 years building and leading web & mobile products, from code to architecture, teams and organizations.** Now applying that experience to make engineering organizations effective with AI agents.",
         "location": {
-            "city": "Villenave d'Ornon",
+            "city": "Villenave d'Ornon (Bordeaux)",
             "countryCode": "FR",
-            "region": "(Bordeaux suburbs) Nouvelle Aquitaine"
+            "region": "France"
         },
         "profiles": [
+            {
+                "network": "GitHub",
+                "username": "fcamblor",
+                "url": "https://github.com/fcamblor"
+            },
             {
                 "network": "Bluesky",
                 "username": "fred.camblor.fr",
