@@ -33,7 +33,9 @@ Run these after every `npm run gen-all` (or partial generation), and report the 
   - "La Banque Postale" (with the article).
   - ViteMaDose cites President Emmanuel Macron.
   - Devoxx France: reviewer on the 1000+ proposals each year (Nov. to Jan.) + the 2 deliberation evenings; the benefit is staying close to tech trends.
-  - "Fully agentic since Sep. 2025": no hand-written code since then.
+  - "Fully agentic since Sep. 2025": no hand-written code since then, always paired with the ownership of architecture & quality (never the bare "no hand-written code", read as dogmatic).
+  - BeCLM stayed a PoC (Nov. 2024 - Jan. 2025): never claim production or an accuracy figure. Source docs: `.context/attachments/` (POC-IA.md, OCR doc).
+  - Tornade's key metric is the idea-to-use lead time (10 min to 1 day), not commit counts.
   - No "vibe coding", none of the past English mistakes (Onwnership, conceptor, Participated to, 1-man-army, Software Editor...).
 - Don't invent facts or numbers: ask when a figure or date is missing.
 
