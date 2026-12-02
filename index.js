@@ -44,7 +44,7 @@ var PDF_FILTERS = {
 // Extra trimming for the condensed (2 pages) PDF.
 var CONDENSED = {
     projectsHide: ['ViteMaDose', 'Training Materials Designer and Trainer at 4SH Learning', 'Cinatis', 'Marguerite Mobile'],
-    workHideSummary: ['4SH', 'DevXWeb (SASU)'],
+    workHideSummary: ['4SH'],
     publicationsMax: 0,
     // Highlights kept per project, by index in its non-dated highlights, chosen for
     // relevance to AI engineering roles (ATS keywords + impact), not by position.
@@ -55,7 +55,8 @@ var CONDENSED = {
         'AI-Powered Developer Experience Program @ Betclic': [0, 2, 3],
         'AI PoC @ BeCLM': [0, 1, 2],
         'Tornade': [0],
-        'Voxxrin 3': [0],
+        // Ownership already stated by the DevXWeb employment summary.
+        'Voxxrin 3': [],
         'CHEP Carrier Management Suite': []
     },
     // Projects whose keyword chips stay visible (they carry ATS keywords).
