@@ -213,3 +213,25 @@ a { text-decoration: none; }
 .content > .duo > section { padding-top: 5mm; }
 .is-condensed .content > .duo > section { padding-top: 3.5mm; }
 .is-full .skill-row { padding: .6mm 0; } .is-full .pub { padding: 1mm 0; }
+/* Talks & writing: full link + small QR code to reach the video / article from paper */
+/* Masthead QR to the web version: floated beside the lead's last lines,
+   so the text wraps around it instead of pushing the page down */
+.web-qr { float: right; width: 15mm; height: 15mm; margin: 7mm 0 -7mm 4mm; }
+.web-qr svg { display: block; width: 100%; height: 100%; fill: var(--ink); }
+.pub.has-qr { position: relative; }
+/* Full PDF: Talks & writing get the last page to themselves */
+.is-full #talks { break-before: page; padding-top: 0; }
+.pub-qr { position: absolute; top: 1mm; right: 0; width: 10mm; height: 10mm; }
+.pub-qr svg { display: block; width: 100%; height: 100%; fill: var(--ink); }
+/* Only the header lines make room for the QR; the summary runs full width below it */
+.has-qr .pub-date, .has-qr .pub-title, .has-qr .pub-meta { padding-right: 12mm; }
+.has-qr .pub-body { min-height: 10mm; }
+.pub-link { margin-top: .6mm; font-size: 6.6pt; }
+.pub-link a { color: var(--accent-ink); text-decoration: none; overflow-wrap: anywhere; }
+/* Full PDF: Employment and Community run full width, one after the other,
+   so a page break never splits the columns unevenly */
+.is-full .duo { display: block; }
+.is-full .duo .entry-when { position: absolute; top: 3.4mm; text-align: right; margin-top: 0; }
+.is-full .duo .entry-title, .is-full .duo .entry-meta { padding-right: 42mm; }
+/* Long entries (CHEP) stay in one piece in the full PDF */
+.is-full .entry.is-long { break-inside: avoid; }
