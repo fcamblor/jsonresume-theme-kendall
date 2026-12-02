@@ -18,7 +18,7 @@
             "offering": {
                 "items": [
                     {
-                        "text": "**AI enablement at scale**: AI Factory over **60+ repos**, AI DevX for **600+ devs**"
+                        "text": "**AI at scale**: AI Factory over **60+ repos**, AI DevX for **600+ devs**"
                     },
                     {
                         "text": "**Influence without authority**: led 4SH's **~50-dev** community, **DevoxxFR** CFP committee since 2019"
@@ -29,6 +29,7 @@
                     {
                         "text": "**Expertise areas**",
                         "subitems": [
+                            "**Fully agentic since Sep. 2025**: no hand-written code since then",
                             "**Agentic engineering**: workflows, AI harness, context engineering, AI code reviews, assistant benchmarking, MCP, RAG",
                             "**Fullstack TS**: JS/TS trainings, Angular/React/Vue3, production mobile apps (iOS & Android), NestJS",
                             "**Strong JVM** background: former JUG Leader"
