@@ -302,19 +302,8 @@
             ],
             "highlights": [
                 "**700+ commits** in about 6 weeks, mostly Rust with a TypeScript UI",
-                "**Daily driver** for all my AI-assisted development since end of October 2026"
-            ]
-        },
-        {
-            "name": "ADE Arena",
-            "type": "product",
-            "roles": [
-                "Creator"
-            ],
-            "description": "Comparison site of Agentic Development Environments (ADE), with AI-generated previews of every covered ADE.",
-            "url": "https://ade-arena.camblor.fr/",
-            "keywords": [
-                "Agentic engineering", "AI DevEx"
+                "**Daily driver** for all my AI-assisted development since end of October 2026",
+                "Follows [ADE Arena](https://ade-arena.camblor.fr/) (May 2026), my comparison site of existing ADEs"
             ]
         },
         {
