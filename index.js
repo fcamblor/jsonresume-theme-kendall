@@ -377,6 +377,9 @@ function render(resume) {
         isCondensed: isCondensed,
         variantClass: isPdf ? 'is-pdf is-' + variant : 'is-screen',
         interactiveUrl: INTERACTIVE_URL,
+        webQr: isPdf ? qrSvg(INTERACTIVE_URL) : null,
+        // Full PDF: Skills before Talks, so the talks grid fills the last page in one piece.
+        skillsFirst: isPdf && !isCondensed,
         interactiveUrlLabel: INTERACTIVE_URL.replace(/^https?:\/\//, ''),
         name: basics.name,
         label: basics.label,
@@ -414,7 +417,9 @@ function render(resume) {
     view.interestsLine = view.interests.join(', ');
 
     var template = fs.readFileSync(__dirname + '/resume.template', 'utf8');
-    return Mustache.render(template, view);
+    return Mustache.render(template, view, {
+        skills: fs.readFileSync(__dirname + '/skills.template', 'utf8')
+    });
 }
 
 module.exports = {

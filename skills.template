@@ -1,0 +1,11 @@
+    <section class="block" id="skills">
+      <h2 class="section-title">Skills</h2>
+      {{#skillLevels}}
+      <div class="skill-level">
+        {{#level}}<h3 class="skill-level-title">{{level}}</h3>{{/level}}
+        <dl class="skill-grid">
+          {{#skills}}<div class="skill-row"><dt>{{name}}</dt><dd>{{#keywords}}<span class="kw">{{.}}</span>{{/keywords}}</dd></div>{{/skills}}
+        </dl>
+      </div>
+      {{/skillLevels}}
+    </section>

@@ -19,6 +19,7 @@
     <div class="masthead-text">
       <h1 class="name">{{name}}</h1>
       <p class="label">{{label}}</p>
+      {{#webQr}}<a class="web-qr" href="{{interactiveUrl}}" aria-label="Web version of the resume">{{{webQr}}}</a>{{/webQr}}
       {{#lead}}<p class="lead">{{{lead}}}</p>{{/lead}}
       {{#isPdf}}<p class="web-link">Web version, with more details: <a href="{{interactiveUrl}}">{{interactiveUrl}}</a></p>{{/isPdf}}
     </div>
@@ -238,6 +239,8 @@
     {{/hasCommunity}}
     </div>
 
+    {{#skillsFirst}}{{> skills}}{{/skillsFirst}}
+
     {{#hasPublications}}
     <section class="block" id="talks">
       <h2 class="section-title">Talks &amp; writing</h2>
@@ -257,17 +260,7 @@
     </section>
     {{/hasPublications}}
 
-    <section class="block" id="skills">
-      <h2 class="section-title">Skills</h2>
-      {{#skillLevels}}
-      <div class="skill-level">
-        {{#level}}<h3 class="skill-level-title">{{level}}</h3>{{/level}}
-        <dl class="skill-grid">
-          {{#skills}}<div class="skill-row"><dt>{{name}}</dt><dd>{{#keywords}}<span class="kw">{{.}}</span>{{/keywords}}</dd></div>{{/skills}}
-        </dl>
-      </div>
-      {{/skillLevels}}
-    </section>
+    {{^skillsFirst}}{{> skills}}{{/skillsFirst}}
 
 
   </main>
