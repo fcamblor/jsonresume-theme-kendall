@@ -241,11 +241,11 @@
             "roles": ["GenAI Engineer"],
             "startDate": "2024-11-15",
             "endDate": "2025-02-01",
-            "description": "PoC: can LLMs **extract structured data from company documents** (legal acts, financial statements, scans) at an acceptable cost? Stayed a PoC: Vision AI wasn't production-grade yet.",
+            "description": "PoC: can LLMs **extract structured data from company documents** (legal acts, financial statements, scans) at an acceptable cost? The evaluation identified reliability limitations that prevented production deployment at the time.",
             "keywords": ["LLM", "Vision AI", "Structured Output", "RAG", "pgvector", "LangChain", "LangSmith", "LlamaParse", "GCP", "Vue3"],
             "highlights": [
                 "**Benchmarked LLMs on quality, cost and latency** (gpt-4o, Claude 3.5, Gemini 1.5, Mistral, LlamaParse)",
-                "Built a cloud **ingestion pipeline** (PDF to image, Vision LLM, **structured JSON output**) with **cost and time tracking** (LangSmith) and **side-by-side comparison** of model outputs",
+                "Built a cloud **ingestion pipeline** (PDF to image, Vision LLM, **structured JSON output**) with **LLM observability in LangSmith** (tokens, cost, time) and **side-by-side comparison** of model outputs",
                 "Built a **RAG** (pgvector, LangChain) answering with **cited sources** (<500 ms, <1 cent per question)",
                 "App built with **AI-assisted development** in Windsurf (~70-80% of the code generated)"
             ],
@@ -258,7 +258,7 @@
             ],
             "startDate": "2024-03-01",
             "endDate": "2025-06-01",
-            "description": "The Marguerite Mobile app aims to provide support to Naxos real estate advisors (Arche group) on the go. I am working as tech lead on setting up the technical stack and integrating the various screens of the app developed in React Native.",
+            "description": "The Marguerite Mobile app aims to provide support to Naxos real estate advisors (Arche group) on the go. Served as technical lead, setting up the technical stack and integrating the various screens of the app developed in React Native.",
             "keywords": [
                 "React Native", "Expo", "EAS", "Realm Database", "Zustand"
             ],
@@ -306,7 +306,7 @@
             "highlights": [
                 "**Idea-to-use lead time of 10 min to 1 day** between a feature idea and using it in my daily ADE",
                 "**Daily driver** for all my AI-assisted development since end of October 2026",
-                "Built in ~6 weeks in **Rust, a language I never learned**",
+                "Built in ~6 weeks using **Rust**, despite having **no prior experience** with the language",
                 "Follows [ADE Arena](https://ade-arena.camblor.fr/) (May 2026), my comparison site of existing ADEs"
             ]
         },
