@@ -275,7 +275,7 @@ html { scrollbar-color: var(--rule-strong) transparent; }
 .type-employee .gantt-bar, .swatch.type-employee { --c: var(--ink); }
 .type-self-employed .gantt-bar, .swatch.type-self-employed { --c: var(--ink); background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--c); }
 .type-mission .gantt-bar, .swatch.type-mission { --c: var(--accent); }
-.type-product .gantt-bar, .swatch.type-product { --c: var(--accent); background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--c); }
+.type-product .gantt-bar, .type-selfware .gantt-bar, .swatch.type-product, .swatch.type-selfware { --c: var(--accent); background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--c); }
 .type-training .gantt-bar, .swatch.type-training { --c: #9fc7c0; }
 .type-volunteer .gantt-bar, .swatch.type-volunteer { --c: var(--community); }
 
@@ -588,7 +588,7 @@ html { scrollbar-color: var(--rule-strong) transparent; }
   color: color-mix(in srgb, var(--paper) 62%, transparent);
 }
 .gantt-pop .swatch { width: 14px; height: 6px; }
-.gantt-pop .swatch.type-self-employed, .gantt-pop .swatch.type-product { background: var(--ink); }
+.gantt-pop .swatch.type-self-employed, .gantt-pop .swatch.type-product, .gantt-pop .swatch.type-selfware { background: var(--ink); }
 .gantt-pop .swatch.type-employee, .gantt-pop .swatch.type-self-employed { --c: var(--paper); }
 .pop-title { font: 600 15px/1.25 var(--serif); color: #fff; }
 .pop-role { color: color-mix(in srgb, var(--paper) 75%, transparent); }

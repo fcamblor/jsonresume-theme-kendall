@@ -15,6 +15,7 @@ var TYPE_LABELS = {
     'self-employed': 'Self-employed',
     'volunteer': 'Volunteer',
     'product': 'Own SaaS product',
+    'selfware': 'Selfware',
     'training': 'Training'
 };
 var TIMELINE_LEGEND = [
@@ -288,7 +289,7 @@ function render(resume) {
             fullName: entry.name,
             role: entry.role,
             entity: entry.entity,
-            typeName: (_.find(TIMELINE_LEGEND, { type: entry.type }) || {}).label,
+            typeName: (_.find(TIMELINE_LEGEND, { type: entry.type === 'selfware' ? 'product' : entry.type }) || {}).label,
             popEnd: (start - minYear) / span > 0.55
         };
     }
