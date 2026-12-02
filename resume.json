@@ -290,6 +290,34 @@
             "entity": "4SH"
         },
         {
+            "name": "Tornade",
+            "type": "product",
+            "roles": [
+                "Creator"
+            ],
+            "startDate": "2026-10-01",
+            "description": "My own Agentic Development Environment (ADE), built since mid-October 2026 and used daily for my own work since end of October 2026. Not public yet.",
+            "keywords": [
+                "Rust", "TypeScript", "Agentic engineering", "AI DevEx"
+            ],
+            "highlights": [
+                "**700+ commits** in about 6 weeks, mostly Rust with a TypeScript UI",
+                "**Daily driver** for all my AI-assisted development since end of October 2026"
+            ]
+        },
+        {
+            "name": "ADE Arena",
+            "type": "product",
+            "roles": [
+                "Creator"
+            ],
+            "description": "Comparison site of Agentic Development Environments (ADE), with AI-generated previews of every covered ADE.",
+            "url": "https://ade-arena.camblor.fr/",
+            "keywords": [
+                "Agentic engineering", "AI DevEx"
+            ]
+        },
+        {
             "name": "Voxxrin 3",
             "type": "product",
             "roles": [
@@ -303,6 +331,7 @@
             ],
             "highlights": [
                 "**End-to-end ownership** of the Voxxrin product: roadmap, pricing, delivery and operations",
+                "Used by **45 conferences**, the largest with **3,500+ attendees** using the app over 3 days (Devoxx France)",
                 "**55,000+ favorites** recorded at Devoxx BE 2023 alone",
                 "**Marketed** the solution through different conferences",
                 "**Implemented** all the features",
@@ -395,9 +424,10 @@
             "organization": "Devoxx France",
             "position": "Member of the Devoxx France talks selection committee",
             "startDate": "2019-12-01",
-            "summary": "Member of the committee selecting talks among 1000+ proposals each year for Devoxx France, contributing to community engagement, technical discussions, and incremental UX improvements of the CFP tool.",
+            "summary": "Reviewer on the Devoxx France talks selection committee: reviewing most of the 1000+ proposals submitted each year and taking part in the 2 deliberation evenings that build the program. Also contributing incremental UX improvements to the CFP tool.",
             "highlights": [
-                 "**Selection committee handling 1000+ talk proposals** each year, ensuring high-quality content selection",
+                 "**Personally reviewing most of the 1000+ talk proposals** submitted each year",
+                 "Taking part in the **2 deliberation evenings** that build the final program",
                  "**Engaged with the French and international developer community** on current technical challenges",
                  "Provided feedback and **improvements to the CFP platform** to enhance user experience",
                  "Actively participated in knowledge sharing and trend spotting within the community",
