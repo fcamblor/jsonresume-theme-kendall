@@ -38,7 +38,7 @@ var PDF_FILTERS = {
     workHideSummary: ['4SH'],
     workHideDescAndHighlights: ['SQLI'],
     volunteerHideHighlights: ['BDX I/O Association', 'Devoxx France'],
-    projectsHideDescAndHighlights: ['Voxxrin 3', 'ViteMaDose', 'Cinatis', 'Training Materials Designer and Trainer at 4SH Learning']
+    projectsHideDescAndHighlights: ['ViteMaDose', 'Cinatis', 'Training Materials Designer and Trainer at 4SH Learning']
 };
 
 // Extra trimming for the condensed (2 pages) PDF.
