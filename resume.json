@@ -245,7 +245,6 @@
             "keywords": ["LLM", "Vision AI", "Structured Output", "RAG", "pgvector", "LangChain", "LangSmith", "LlamaParse", "GCP", "Vue3"],
             "highlights": [
                 "**Benchmarked LLMs on quality, cost and latency** (gpt-4o, Claude 3.5, Gemini 1.5, Mistral, LlamaParse)",
-                "Gemini came out **125-150x cheaper and 3.5-5x faster**, but weaker on financial statements; Mistral dropped (>120s responses)",
                 "Built a cloud **ingestion pipeline** (PDF to image, Vision LLM, **structured JSON output**) with **cost and time tracking** (LangSmith) and **side-by-side comparison** of model outputs",
                 "Built a **RAG** (pgvector, LangChain) answering with **cited sources** (<500 ms, <1 cent per question)",
                 "App built with **AI-assisted development** in Windsurf (~70-80% of the code generated)"
