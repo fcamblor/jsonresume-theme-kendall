@@ -5,10 +5,10 @@
             "looking_for": {
                 "items": [
                     {
-                        "text": "**Staff-level engineering role** in a **product company**, with cross-team technical scope"
+                        "text": "**Lead or Staff-level engineering role** in a **product company**, with cross-team technical scope"
                     },
                     {
-                        "text": "Strong **AI focus**: AI DevEx and/or AI product engineering"
+                        "text": "Strong **AI focus**: applied AI, agentic systems and AI-driven transformation"
                     },
                     {
                         "text": "Environment where **initiative quickly produces measurable on-the-ground impact**"
@@ -24,12 +24,15 @@
                         "text": "**Influence without authority**: led 4SH's **~50-dev** community, **DevoxxFR** CFP committee since 2019"
                     },
                     {
+                        "text": "**Fast shipping**: AI-built tools in daily use, **10 min to 1 day** from idea to use"
+                    },
+                    {
                         "text": "**Large-scale delivery**: **BDX I/O** co-founder, ViteMaDose (**1.2M daily users**), Voxxrin SaaS, **10-year** CHEP product"
                     },
                     {
                         "text": "**Expertise areas**",
                         "subitems": [
-                            "**Fully agentic since Sep. 2025**: no hand-written code since then",
+                            "**Fully agentic since Sep. 2025**: no hand-written code, no compromise on architecture and quality",
                             "**Agentic engineering**: workflows, AI harness, context engineering, AI code reviews, assistant benchmarking, MCP, RAG",
                             "**Fullstack TS**: JS/TS trainings, Angular/React/Vue3, production mobile apps (iOS & Android), NestJS",
                             "**Strong JVM** background: former JUG Leader"
@@ -45,7 +48,7 @@
         "image": "https://2.gravatar.com/avatar/d6ce7477c41fbbf9427562ef52e66f46e8cb776ccfb2fe55876813697c5f669c?size=512&d=initials",
         "email": "fred@camblor.fr",
         "phone": "(+33)6 36 00 70 81",
-        "summary": "**20 years building and leading web & mobile products, from code to architecture, teams and organizations.** Now applying that experience to make engineering organizations effective with AI agents.",
+        "summary": "**20 years building and leading web & mobile products, close to business stakeholders.** Now making engineering teams effective with AI agents, and shipping AI-built tools people actually use.",
         "location": {
             "city": "Villenave d'Ornon (Bordeaux)",
             "countryCode": "FR",
@@ -171,7 +174,7 @@
               "Agentic workflows"
             ],
             "highlights": [
-              "**Every repository migrated**, not a pilot: **60+ repositories** onboarding on the AI SDLC, covering a **20-year software portfolio**",
+              "**Portfolio-wide, not a pilot**: onboarding of **60+ repos** on the AI SDLC just started",
               "Designing an **AI Factory** impacting every SDLC layer: **development, code reviews, CI/CD, QA & testing, deployment & run, secrets & security, architecture**",
               "Built a shared **AI harness** made of **skills, rules, hooks, MCP connectors and a knowledge base**, with a **compound phase** capitalizing learnings from each task back into the harness",
               "Defining **AI tooling, guardrails and best practices** for the engineering teams",
@@ -236,15 +239,15 @@
         {
             "name": "AI PoC @ BeCLM",
             "roles": ["GenAI Engineer"],
-            "startDate": "2025-01-01",
+            "startDate": "2024-11-15",
             "endDate": "2025-02-01",
-            "description": "Prototype assessing the feasibility of extracting **structured data from PDFs of very uneven quality** (native PDFs as well as skewed scans), benchmarking LLM approaches against their cost.",
-            "keywords": ["LLM", "Structured Output", "Vision AI", "LangChain", "Vue3", "Windsurf"],
+            "description": "PoC: can LLMs **extract structured data from company documents** (legal acts, financial statements, scans) at an acceptable cost? Stayed a PoC: Vision AI wasn't production-grade yet.",
+            "keywords": ["LLM", "Vision AI", "Structured Output", "RAG", "pgvector", "LangChain", "LangSmith", "LlamaParse", "GCP", "Vue3"],
             "highlights": [
-                "**~95% accuracy** (best models) extracting **11 key figures** from ~50 financial statements, where data could be missing",
-                "**Benchmarked** gpt-4o, Gemini 1.5 / Vision, Claude 3.5 Sonnet, Mistral, Pixtral, DeepSeek R1",
-                "Built a **document ingestion pipeline**: LangChain on PDF-to-image conversion vs direct PDF processing through LLM APIs",
-                "Vue3 benchmarking app to enter expected values and **iterate on prompts** to improve each model's score",
+                "**Benchmarked LLMs on quality, cost and latency** (gpt-4o, Claude 3.5, Gemini 1.5, Mistral, LlamaParse)",
+                "Gemini came out **125-150x cheaper and 3.5-5x faster**, but weaker on financial statements; Mistral dropped (>120s responses)",
+                "Built a cloud **ingestion pipeline** (PDF to image, Vision LLM, **structured JSON output**) with **cost and time tracking** (LangSmith) and **side-by-side comparison** of model outputs",
+                "Built a **RAG** (pgvector, LangChain) answering with **cited sources** (<500 ms, <1 cent per question)",
                 "App built with **AI-assisted development** in Windsurf (~70-80% of the code generated)"
             ],
             "entity": "4SH"
@@ -261,10 +264,10 @@
                 "React Native", "Expo", "EAS", "Realm Database", "Zustand"
             ],
             "highlights": [
+                "**Voice AI feature**: 'speech to form' filling for advisors, based on the Illuin Voice AI solution",
                 "**Geoprospecting** map (MapBox) for advisors",
                 "Application **build matrix** (local/remote, android/ios, appstore/enterprise, physical device/emulator)",
                 "**White label** management and packaging",
-                "Implementation of 'speech to form' based on the Illuin Voice AI solution",
                 "Electronic document signing (visit vouchers)"
             ],
             "entity": "4SH"
@@ -297,13 +300,14 @@
                 "Creator"
             ],
             "startDate": "2026-10-01",
-            "description": "My own Agentic Development Environment (ADE), built since mid-October 2026 and used daily for my own work since end of October 2026. Not public yet.",
+            "description": "Selfware (software built for my own use): my own Agentic Development Environment (ADE), built since mid-October 2026 and used daily for my own work since end of October 2026. Not public yet.",
             "keywords": [
                 "Rust", "TypeScript", "Agentic engineering", "AI DevEx"
             ],
             "highlights": [
-                "**700+ commits** in about 6 weeks, mostly Rust with a TypeScript UI",
+                "**Idea-to-use lead time of 10 min to 1 day** between a feature idea and using it in my daily ADE",
                 "**Daily driver** for all my AI-assisted development since end of October 2026",
+                "Built in ~6 weeks in **Rust, a language I never learned**",
                 "Follows [ADE Arena](https://ade-arena.camblor.fr/) (May 2026), my comparison site of existing ADEs"
             ]
         },
@@ -500,13 +504,6 @@
             "summary": "Announcement of Voxxrin 3 launch, a redesigned mobile application using Capacitor, Ionic 7, Vue 3 and Firebase, deployed at Devoxx BE 2023 with over 55,000 favorites."
         },
         {
-            "name": "Claude Code au quotidien - Gestion des quotas",
-            "publisher": "DevX blog",
-            "releaseDate": "2026-01-01",
-            "url": "https://devx.writizzy.blog/p/gerer-ses-quotas-claude-code",
-            "summary": "Sharing strategies to optimize Claude Pro usage by intelligently managing token quotas across multiple accounts to maximize productivity."
-        },
-        {
             "name": "IA au quotidien - Paralléliser sa production agentique de code",
             "publisher": "DevX blog",
             "releaseDate": "2026-02-08",
@@ -539,8 +536,9 @@
         "Coding assistant benchmarking",
         "Parallel agents (worktrees)",
         "MCP",
-        "RAG",
-        "LLM structured output"
+        "RAG (pgvector)",
+        "Vision AI & structured output",
+        "LLM benchmarking & observability"
       ]
     },
     {
