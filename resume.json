@@ -71,6 +71,7 @@
     "work": [
         {
             "name": "4SH",
+            "type": "employee",
             "position": "Senior Software Engineer",
             "startDate": "2011-07-08",
             "summary": "I had the opportunity to accompany 4SH in its growth, from a small team of about ten people to more than 100 employees spread across several agencies. This evolution involved rethinking our practices, tools, and organization in order to grow without losing sight of our founding values. I am proud to have contributed to this transformation, which today enables 4SH to design and deliver high-impact digital products.",
@@ -90,6 +91,7 @@
         },
         {
             "name": "DevXWeb (SASU)",
+            "type": "self-employed",
             "position": "Founder & Entrepreneur",
             "startDate": "2023-12-01",
             "summary": "Founded and self-funded DevXWeb SASU to transform the Voxxrin open-source project into a sustainable software product business. Building a B2B SaaS platform for conference organizers and attendees, managing all aspects from technical development to go-to-market strategy.",
@@ -103,6 +105,7 @@
         },
         {
             "name": "ViteMaDose",
+            "type": "volunteer",
             "position": "Frontend Web Developer",
             "startDate": "2021-04-01",
             "endDate": "2023-04-01",
@@ -117,6 +120,7 @@
         },
         {
             "name": "BDX I/O Conference",
+            "type": "volunteer",
             "position": "Founder and President",
             "startDate": "2013-09-01",
             "endDate": "2017-01-01",
@@ -132,6 +136,7 @@
         },
         {
             "name": "SQLI",
+            "type": "employee",
             "position": "J2EE Tech Lead & Trainer",
             "startDate": "2006-10-01",
             "endDate": "2011-07-07",
@@ -195,7 +200,8 @@
             "entity": "4SH"
         },
         {
-            "name": "AI Empowered DevX Program",
+            "name": "AI Empowered DevX Program @ Betclic",
+            "shortName": "DevX AI @ Betclic",
             "roles": [
                 "Senior Software Engineer"
             ],
@@ -216,6 +222,22 @@
                 "Provided **senior-level guidance** on AI tooling, context engineering, and developer enablement"
             ],
             "entity": "DevX team @ Betclic"
+        },
+        {
+            "name": "AI PoC @ BeCLM",
+            "roles": ["GenAI Engineer"],
+            "startDate": "2025-01-01",
+            "endDate": "2025-02-01",
+            "description": "Prototype assessing the feasibility of extracting **structured data from PDFs of very uneven quality** (native PDFs as well as skewed scans), benchmarking LLM approaches against their cost.",
+            "keywords": ["LLM", "Structured Output", "Vision AI", "LangChain", "Vue3", "Windsurf"],
+            "highlights": [
+                "**~95% accuracy** (best models) extracting **11 key figures** from ~50 financial statements, where data could be missing",
+                "**Benchmarked** gpt-4o, Gemini 1.5 / Vision, Claude 3.5 Sonnet, Mistral, Pixtral, DeepSeek R1",
+                "Built a **document ingestion pipeline**: LangChain on PDF-to-image conversion vs direct PDF processing through LLM APIs",
+                "Vue3 benchmarking app to enter expected values and **iterate on prompts** to improve each model's score",
+                "App built in **vibe coding** with Windsurf (~70-80% of the code generated)"
+            ],
+            "entity": "4SH"
         },
         {
             "name": "Marguerite Mobile",
@@ -239,6 +261,8 @@
         },
         {
             "name": "Training Materials Designer and Trainer at 4SH Learning",
+            "shortName": "Course designer @ 4SH",
+            "type": "training",
             "roles": [
                 "Training", "Mentoring"
             ],
@@ -258,6 +282,7 @@
         },
         {
             "name": "Voxxrin 3",
+            "type": "product",
             "roles": [
                 "Solution Architect and Implementor"
             ],
@@ -308,7 +333,22 @@
             "entity": "4SH"
         },
         {
+            "name": "Cinatis",
+            "roles": ["Tech Lead"],
+            "startDate": "2011-10-01",
+            "endDate": "2020-04-01",
+            "description": "Web platform managing logistics flows, pooling freight transport between shippers and consignees.",
+            "keywords": ["Spring MVC", "MyBatis", "Activiti", "Maven", "BackboneJS", "SPA"],
+            "highlights": [
+                "**Team leading** and project management",
+                "**Designed and implemented** the project architecture",
+                "Single page desktop web app on a Spring MVC / MyBatis backend with Activiti workflows"
+            ],
+            "entity": "4SH"
+        },
+        {
             "name": "ViteMaDose",
+            "type": "volunteer",
             "roles": [
                 "Frontend Web Developer"
             ],
@@ -354,6 +394,13 @@
                  "Actively participated in knowledge sharing and trend spotting within the community",
                  "Contributed to the continuous evolution of conference content and submission processes"
             ]
+        },
+        {
+            "organization": "Bordeaux JUG",
+            "position": "Bordeaux Java User Group leader",
+            "startDate": "2012-01-01",
+            "endDate": "2014-12-01",
+            "summary": "Led the Bordeaux Java User Group."
         }
     ],
     "education": [
