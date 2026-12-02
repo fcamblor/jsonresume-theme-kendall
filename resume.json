@@ -504,135 +504,77 @@
     ],
   "skills": [
     {
-      "name": "Web Development",
-      "level": "Specialist",
+      "name": "AI & Agentic Engineering",
       "keywords": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "TypeScript",
-        "Angular",
-        "Vue3",
-        "LitElement",
-        "BackboneJS",
-        "SPA",
-        "Browser DevTools"
-      ]
-    },
-    {
-      "name": "Hybrid & Progressive Web Apps",
-      "level": "Specialist",
-      "keywords": [
-        "Apache Cordova",
-        "PWA"
-      ]
-    },
-    {
-      "name": "Backend Development",
-      "level": "Specialist",
-      "keywords": [
-        "Java",
-        "Spring Boot",
-        "Node.js",
-        "Maven",
-        "JPA",
-        "Spring"
-      ]
-    },
-    {
-      "name": "Database & State Management",
-      "level": "Specialist",
-      "keywords": [
-        "Firestore",
-        "SQL"
-      ]
-    },
-    {
-      "name": "Version Control & Build Automation",
-      "level": "Specialist",
-      "keywords": [
-        "Git",
-        "Build automation",
-        "CI/CD",
-        "Github Actions",
-        "Dagger"
-      ]
-    },
-    {
-      "name": "Software Architecture & Design",
-      "level": "Specialist",
-      "keywords": [
-        "Fullstack architecture",
-        "Solution architecture",
-        "Monorepo strategies",
-        "Modular design",
-        "Event-based architecture"
-      ]
-    },
-    {
-      "name": "Teaching & Mentoring",
-      "level": "Specialist",
-      "keywords": [
-        "Trainer",
-        "Knowledge sharing",
-        "Mentoring",
-        "Technical leadership",
-        "Ownership and accountability"
-      ]
-    },
-    {
-      "name": "AI",
-      "level": "Specialist",
-      "keywords": [
-        "Claude Code", "Codex",
-        "AI tooling", "Worktrees",
+        "Agentic workflows",
         "Harness engineering",
         "Context engineering",
-        "Prompt engineering",
-        "DevX AI",
-        "Parallelization",
-        "Vibe-kanban", "Conductor", "Serena", "RTK",
-        "RAG"
+        "AI code reviews",
+        "Coding assistant benchmarking",
+        "Parallel agents (worktrees)",
+        "MCP",
+        "RAG",
+        "LLM structured output"
       ]
     },
     {
-      "name": "React Native",
-      "level": "Advanced",
+      "name": "Architecture & Product Engineering",
       "keywords": [
-        "React Native",
-        "Expo",
-        "EAS",
-        "Realm Database",
-        "Zustand"
-      ]
-    },
-    {
-      "name": "Cloud & DevOps",
-      "level": "Advanced",
-      "keywords": [
-        "Google Cloud",
-        "Microsoft Azure",
-        "AWS Cloud",
-        "Bitrise",
-        "Docker",
-        "Firebase",
-        "Kafka",
-        "Sentry"
-      ]
-    },
-    {
-      "name": "Testing & Quality Assurance",
-      "level": "Advanced",
-      "keywords": [
-        "Automatic testing"
-      ]
-    },
-    {
-      "name": "Product & UX",
-      "level": "Advanced",
-      "keywords": [
-        "Product management",
+        "Fullstack architecture",
+        "Hexagonal architecture",
+        "Event-driven systems",
+        "Monorepo strategies",
+        "Design to cost",
+        "Product ownership",
         "UX design"
+      ]
+    },
+    {
+      "name": "DevEx & Technical Leadership",
+      "keywords": [
+        "Developer enablement",
+        "CI/CD",
+        "Engineering communities",
+        "Mentoring",
+        "Training design",
+        "Technical leadership"
+      ]
+    },
+    {
+      "name": "Core Stack",
+      "keywords": [
+        "TypeScript",
+        "JavaScript",
+        "Node.js",
+        "Angular",
+        "Vue3",
+        "React Native",
+        "Java",
+        "Kotlin",
+        "Spring Boot",
+        "SQL",
+        "Firestore",
+        "Kafka",
+        "Docker",
+        "Git"
+      ]
+    },
+    {
+      "name": "Tools & Platforms",
+      "keywords": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Expo / EAS",
+        "PWA",
+        "Apache Cordova",
+        "Google Cloud",
+        "Firebase",
+        "Microsoft Azure",
+        "AWS",
+        "GitHub Actions",
+        "Bitrise",
+        "Sentry"
       ]
     }
   ],

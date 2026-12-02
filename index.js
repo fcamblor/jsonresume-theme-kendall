@@ -320,7 +320,7 @@ function render(resume) {
     // ----- Skills grouped by level -----
     var levels = [];
     (resume.skills || []).forEach(function (s) {
-        var level = s.level || 'Other';
+        var level = s.level || '';
         var group = _.find(levels, { level: level });
         if (!group) {
             group = { level: level, skills: [] };
