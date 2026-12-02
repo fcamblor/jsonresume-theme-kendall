@@ -20,6 +20,7 @@
       <h1 class="name">{{name}}</h1>
       <p class="label">{{label}}</p>
       {{#lead}}<p class="lead">{{{lead}}}</p>{{/lead}}
+      {{#isPdf}}<p class="web-link">Web version, with more details: <a href="{{interactiveUrl}}">{{interactiveUrl}}</a></p>{{/isPdf}}
     </div>
   </header>
 
@@ -93,12 +94,6 @@
       </section>
       {{/hasInterests}}
 
-      {{#isPdf}}
-      <section class="rail-block side-facts">
-        <h2 class="rail-title">Web version</h2>
-        <p><a href="{{interactiveUrl}}">{{interactiveUrlLabel}}</a></p>
-      </section>
-      {{/isPdf}}
     </div>
   </aside>
 

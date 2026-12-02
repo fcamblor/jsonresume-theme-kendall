@@ -158,3 +158,12 @@ a { text-decoration: none; }
 :root { --gantt-dur-w: 11mm; --gantt-label-w: 46mm; }
 .gantt-dur { font-size: 6.6pt; padding-right: 2.5mm; }
 .gantt-pop { display: none !important; }
+.web-link { margin-top: 2mm; font-size: 8pt; color: var(--muted); }
+.web-link a { color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+/* Keep the timeline on page 1 of the full PDF */
+.is-full .gantt-row { height: 3.4mm; }
+.is-full .gantt-bar { top: 1mm; }
+.is-full .glance { padding-top: 4mm; }
+.is-full .lead { font-size: 11pt; margin-top: 1.5mm; }
+.is-full .masthead { padding-bottom: 4mm; }
+.is-full .rail-inner { padding: 3mm 0; }
