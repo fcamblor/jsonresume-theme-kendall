@@ -142,7 +142,6 @@ a { text-decoration: none; }
 .is-full .pub { padding: 1.3mm 0; }
 .is-full .skill-row { padding: 1mm 0; }
 .is-full .content > section { padding-top: 5mm; }
-.is-full #talks { break-before: page; padding-top: 0; }
 .is-full #skills { break-inside: auto; }
 .skill-row { break-inside: avoid; }
 /* Print keeps its own intent / skills layout */

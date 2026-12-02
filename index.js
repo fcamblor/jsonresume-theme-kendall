@@ -34,9 +34,10 @@ var KEY_HIGHLIGHTS = 3;
 var PDF_FILTERS = {
     workHide: ['ViteMaDose', 'BDX I/O Conference'],
     workHideHighlights: ['DevXWeb (SASU)'],
+    workHideSummary: ['4SH'],
     workHideDescAndHighlights: ['SQLI'],
     volunteerHideHighlights: ['BDX I/O Association', 'Devoxx France'],
-    projectsHideDescAndHighlights: ['Voxxrin 3', 'ViteMaDose', 'Cinatis']
+    projectsHideDescAndHighlights: ['Voxxrin 3', 'ViteMaDose', 'Cinatis', 'Training Materials Designer and Trainer at 4SH Learning']
 };
 
 // Extra trimming for the condensed (2 pages) PDF.
@@ -230,7 +231,14 @@ function render(resume) {
     // ----- PDF trimming -----
     if (isPdf) {
         work = work.filter(function (w) { return PDF_FILTERS.workHide.indexOf(w.rawName) === -1; });
+        // Per-entry skill chips duplicate the Skills section.
+        [].concat(work, missions).forEach(function (e) {
+            e.moreCount -= e.skillGroups.length;
+            e.skillGroups = [];
+            e.hasMore = e.moreCount > 0;
+        });
         work.forEach(function (w) {
+            if (PDF_FILTERS.workHideSummary.indexOf(w.rawName) !== -1) w.lead = null;
             if (PDF_FILTERS.workHideHighlights.indexOf(w.rawName) !== -1) hideHighlights(w);
             if (PDF_FILTERS.workHideDescAndHighlights.indexOf(w.rawName) !== -1) {
                 hideHighlights(w);
@@ -252,7 +260,7 @@ function render(resume) {
         missions.forEach(function (m, i) {
             hideMore(m);
             if (i >= 1) { m.lead = null; }
-            if (i >= 3) { m.key = m.key.slice(0, 2); }
+            if (i >= 3) { m.key = m.key.slice(0, i >= 4 ? 1 : 2); }
             if (i >= 4) { m.keywords = []; m.hasKeywords = false; }
         });
         work.forEach(function (w) {
