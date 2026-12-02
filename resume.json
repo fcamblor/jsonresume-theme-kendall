@@ -200,8 +200,9 @@
             "highlights": [
               "**Ramped up quickly** on a recently launched 6-month-old project, ensuring continuity in delivery",
               "**Led and mentored junior developers**, fostering skill growth and AI engineering best practices",
-              "Integrated **AI-assisted development workflows** for coding and code reviews",
-              "Designed and continuously improved an **internal AI harness** to enhance developer productivity and code quality",
+              "Drove the team's **AI-first shift**: AI co-authored commits went **from 0% to 85%+** in 4 months, merged **PR throughput x3** (~17 to ~57/month)",
+              "Designed and continuously improved an **internal AI harness** (Claude Code workflows, AI code reviews) sustaining **~850 commits/month** with ~1.7 FTE",
+              "Built **2 internal tools almost entirely with AI** (Rust/Svelte and TypeScript, **~80k lines**), now **used daily by the team**",
               "Fostered **Hexagonal architecture principles** across backend and frontend layers",
               "Actively **contributed to regular design reviews** with a strong design-to-cost mindset, ensuring alignment between technical choices and business constraints"
             ],
