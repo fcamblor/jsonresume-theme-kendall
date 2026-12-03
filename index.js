@@ -443,6 +443,27 @@ async function render(resume) {
         interactiveUrlLabel: INTERACTIVE_URL.replace(/^https?:\/\//, ''),
         name: basics.name,
         label: basics.label,
+        // PDF title (Chrome copies <title> into the PDF metadata) and web tab title.
+        docTitle: isPdf ? basics.name + ' - ' + headline + ' - Resume' : basics.name + ' · Resume',
+        keywordsMeta: (resume.skills || []).map(function (s) { return (s.keywords || []).join(', '); }).join(', '),
+        jsonLd: isPdf ? null : JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Person',
+            name: basics.name,
+            jobTitle: headline,
+            email: basics.email ? 'mailto:' + basics.email : undefined,
+            url: INTERACTIVE_URL,
+            address: { '@type': 'PostalAddress', addressLocality: (basics.location || {}).city, addressCountry: (basics.location || {}).countryCode },
+            sameAs: (basics.profiles || []).map(function (p) { return p.url; }),
+            knowsAbout: _.flatten((resume.skills || []).map(function (s) { return s.keywords || []; }))
+        }).replace(/</g, '\\u003c'),
+        pdfFontCss: isPdf ? pdfAssets.fontFaceCss() : null,
+        experience: experience,
+        // Full PDF: education fills page 1 under the timeline, Experience opens page 2.
+        educationEarly: isPdf && !isCondensed,
+        educationLate: isCondensed,
+        hasOtherProjects: !!(experience && experience.others.length),
+        timelineImage: timelineImage,
         lead: md(basics.summary),
         photo: basics.image || (basics.email ? gravatar.url(basics.email, { s: '200', r: 'pg', d: 'mm' }) : null),
         email: basics.email,
