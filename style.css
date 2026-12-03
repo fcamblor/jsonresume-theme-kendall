@@ -378,7 +378,7 @@ html { scrollbar-color: var(--rule-strong) transparent; }
   left: 2px;
   top: .7em;
   width: 7px;
-  height: 1.5px;
+  height: 2px; /* whole pixels: a 1.5px dash renders 1 or 2px depending on its line */
   background: var(--accent);
 }
 
