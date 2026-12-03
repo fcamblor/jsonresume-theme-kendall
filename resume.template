@@ -3,11 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{name}} · Resume</title>
+  <title>{{docTitle}}</title>
+  <meta name="author" content="{{name}}">
   <meta name="description" content="{{label}}">
+  <meta name="keywords" content="{{keywordsMeta}}">
+  {{#jsonLd}}<script type="application/ld+json">{{{jsonLd}}}</script>{{/jsonLd}}
+  {{#pdfFontCss}}<style>{{{pdfFontCss}}}</style>{{/pdfFontCss}}
+  {{^pdfFontCss}}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  {{/pdfFontCss}}
   <style>{{{css}}}</style>
   <style media="print">{{{printcss}}}</style>
 </head>
@@ -119,6 +125,13 @@
       </div>
     </section>
 
+    {{#timelineImage}}
+    <section class="glance" id="glance">
+      <h2 class="section-title">Career at a glance</h2>
+      <img class="glance-img" src="{{src}}" width="{{width}}" height="{{height}}" alt="Career timeline">
+    </section>
+    {{/timelineImage}}
+    {{#isHtml}}
     <section class="glance" id="glance">
       <h2 class="section-title">Career at a glance</h2>
       <div class="gantt" role="list">

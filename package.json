@@ -5,18 +5,23 @@
   "main": "index.js",
   "scripts": {
     "gen-html": "npx resume-cli@3.1.2 export resume.html --theme .",
-    "gen-pdf": "RESUME_TARGET=pdf npx resume-cli@3.1.2 export resume.pdf --theme .",
-    "gen-pdf-condensed": "RESUME_TARGET=pdf RESUME_PDF_VARIANT=condensed npx resume-cli@3.1.2 export resume-condensed.pdf --theme .",
+    "gen-pdf": "RESUME_TARGET=pdf npx resume-cli@3.1.2 export resume.pdf --theme . && node scripts/pdf-metadata.js resume.pdf",
+    "gen-pdf-condensed": "RESUME_TARGET=pdf RESUME_PDF_VARIANT=condensed npx resume-cli@3.1.2 export resume-condensed.pdf --theme . && node scripts/pdf-metadata.js resume-condensed.pdf",
     "gen-all": "npm run gen-html && npm run gen-pdf && npm run gen-pdf-condensed"
   },
   "author": "M. Adam Kendall",
   "license": "MIT",
   "dependencies": {
+    "@fontsource/figtree": "5.3.0",
+    "@fontsource/source-serif-4": "5.3.1",
+    "@resvg/resvg-js": "2.6.2",
     "gravatar": "^1.0.6",
     "lodash": "^4.17.20",
     "marked": "^17.0.0",
     "mustache": "^2.2.1",
-    "qrcode": "1.5.4"
+    "pdf-lib": "1.17.1",
+    "qrcode": "1.5.4",
+    "wawoff2": "2.0.1"
   },
   "repository": {
     "type": "git",

@@ -438,7 +438,9 @@ function render(resume) {
 
     var template = fs.readFileSync(__dirname + '/resume.template', 'utf8');
     var out = Mustache.render(template, view, {
-        skills: fs.readFileSync(__dirname + '/skills.template', 'utf8')
+        skills: fs.readFileSync(__dirname + '/skills.template', 'utf8'),
+        entry: fs.readFileSync(__dirname + '/entry.template', 'utf8'),
+        education: fs.readFileSync(__dirname + '/education.template', 'utf8')
     });
     return isPdf ? out : openLinksInNewTab(out);
 }
