@@ -57,7 +57,9 @@ a { text-decoration: none; }
 .intent .section-title { font-size: 11.5pt; margin-bottom: 2mm; }
 .intent-list { gap: 1.6mm; }
 .intent-list > li { padding-left: 3.6mm; }
-.intent-list > li::before { width: 1.4mm; height: 1.4mm; }
+/* Bullet markers use whole CSS pixels: Chrome snaps boxes to the pixel grid, so a 1.4mm
+   (5.3px) dot or a 1.5px dash comes out one pixel bigger or smaller depending on its line. */
+.intent-list > li::before { width: 5px; height: 5px; }
 .intent-list .sub { margin-top: 1.2mm; gap: .8mm; }
 .intent-list .sub li { font-size: var(--fs-body); }
 
@@ -79,7 +81,7 @@ a { text-decoration: none; }
 .entry-lead { margin-top: 1.5mm; max-width: none; }
 .highlights { margin-top: 1.6mm; gap: .7mm; }
 .highlights li { padding-left: 3.6mm; max-width: none; break-inside: avoid; }
-.highlights li::before { width: 1.6mm; }
+.highlights li::before { width: 6px; height: 2px; }
 .more { margin-top: 0; }
 .more > summary { display: none; }
 .more-body > .highlights:first-child { margin-top: .7mm; }
