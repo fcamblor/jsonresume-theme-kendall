@@ -50,11 +50,11 @@ var CONDENSED = {
     // relevance to AI engineering roles (ATS keywords + impact), not by position.
     // Projects missing here keep their first highlight only.
     projectHighlights: {
-        'AI Factory @ Dentalsoft': [0, 1, 2],
+        'AI Factory @ Dentalsoft': [0, 1, 2, 4],
         'Jarvis @ Ecomicro': [2, 3, 4],
         'AI-Powered Developer Experience Program @ Betclic': [0, 2, 3],
         'AI PoC @ BeCLM': [0, 1, 2],
-        'Tornade': [0],
+        'Tornade': [0, 2],
         // Ownership already stated by the DevXWeb employment summary.
         'Voxxrin 3': [],
         'CHEP Carrier Management Suite': []
