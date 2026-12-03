@@ -285,6 +285,72 @@ a { text-decoration: none; }
 .is-condensed .employer > .entry .entry-title { font-size: 11pt; }
 .is-condensed .employer-projects .entry-title { font-size: 10pt; }
 
+/* ---- Entry kinds share the timeline legend's code ----
+   Each title opens with the same bar its row has in the timeline (filled = employment or
+   client project, outlined = self-employed or own product, color = nature), so paper reads
+   like the chart. Markers are empty pseudo-elements: nothing leaks into the text layer. */
+.entry { --kc: var(--ink); --kt: var(--ink); }
+.entry.kind-mission, .entry.kind-product, .entry.kind-selfware { --kc: var(--accent); --kt: var(--accent-ink); }
+.entry.kind-training { --kc: #9fc7c0; --kt: var(--accent-ink); }
+.entry.kind-volunteer { --kc: var(--community); --kt: #5e5233; }
+.entry-title { color: var(--kt); }
+.entry-title::before {
+  content: ""; display: inline-block; vertical-align: .18em;
+  width: 3.4mm; height: 1.5mm; margin-right: 2mm; border-radius: .4mm;
+  background: var(--kc);
+}
+.entry.kind-self-employed .entry-title::before,
+.entry.kind-product .entry-title::before,
+.entry.kind-selfware .entry-title::before { background: #fff; box-shadow: inset 0 0 0 .3mm var(--kc); }
+
+/* Employers: a quiet ink-tinted band, so each company reads as a chapter opener */
+.employer { margin-top: 2.5mm; }
+.employer:first-of-type { margin-top: 0; }
+.employer > .entry,
+.employer:first-of-type > .entry {
+  border-top: 0; border-radius: 1.6mm;
+  background: var(--paper-sunk);
+  padding: 2.4mm 3.2mm 2.6mm;
+}
+.employer > .entry .entry-when { right: 3.2mm; top: 2.6mm; }
+.employer > .entry .entry-meta { color: var(--ink-2); }
+.employer > .entry .entry-title::before { width: 4.2mm; height: 1.8mm; }
+/* Explicit colors only: the Chrome bundled with resume-cli (m107) ignores color-mix(). */
+.employer-projects { border-left: 1px solid #a9cfc8; margin-left: 3.2mm; padding-left: 4mm; }
+.employer-projects > .entry:first-child { border-top: 0; }
+
+/* Skill chips: real chips again, tinted with their entry's kind. The text and its " · "
+   separator stay plain text, so extraction still reads "Kotlin · Angular · ...". */
+.entry { --chip-bg: #f2f3ef; --chip-line: #dcded8; --chip-ink: var(--ink-2); }
+.entry.kind-mission, .entry.kind-product, .entry.kind-selfware, .entry.kind-training {
+  --chip-bg: #e6f1ee; --chip-line: #bcd9d3; --chip-ink: #0a524a;
+}
+.entry.kind-volunteer { --chip-bg: #f3efe4; --chip-line: #ddd3bb; --chip-ink: #5e5233; }
+.employer > .entry { --chip-bg: #fff; }
+.tags .tag {
+  font: 500 6.9pt/1 var(--sans);
+  color: var(--chip-ink);
+  background: var(--chip-bg);
+  box-shadow: inset 0 0 0 .22mm var(--chip-line);
+  border-radius: 1mm;
+  padding: .75mm 1.6mm .8mm;
+}
+.tags .tag-sep { font-size: 4.5pt; color: var(--chip-line); padding: 0 .45mm; }
+/* Condensed: same chips, slimmer, to keep the 2-page budget */
+.is-condensed .tags .tag { font-size: 6.5pt; padding: .45mm 1.3mm .5mm; }
+.is-condensed .tags { margin-top: .8mm; gap: .8mm 0; }
+.is-condensed .employer > .entry,
+.is-condensed .employer:first-of-type > .entry { padding: 1.8mm 3mm 2mm; }
+.is-condensed .employer > .entry .entry-when { top: 2mm; }
+
+/* Section titles: a short accent rule under the heading anchors each part */
+.section-title { color: var(--ink); }
+.content > .block > .section-title::before,
+.content > #education > .section-title::before {
+  content: ""; display: block; width: 9mm; height: .6mm; margin-bottom: 1.6mm;
+  border-radius: .3mm; background: var(--accent);
+}
+
 /* Education, languages & certifications: one row each */
 .fact-rows { display: grid; gap: .8mm; }
 .fact-rows > div { display: grid; grid-template-columns: 44mm minmax(0, 1fr); column-gap: 5mm; padding: .6mm 0; break-inside: avoid; }

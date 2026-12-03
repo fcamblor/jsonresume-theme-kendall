@@ -1,4 +1,4 @@
-      <article class="entry{{#isLong}} is-long{{/isLong}}{{#isSub}} is-sub{{/isSub}}" id="{{id}}">
+      <article class="entry kind-{{type}}{{#isLong}} is-long{{/isLong}}{{#isSub}} is-sub{{/isSub}}" id="{{id}}">
         <div class="entry-when">
           <span class="when-range num">{{period.startLabel}} - {{period.endLabel}}</span>
           <span class="when-dur num">{{period.duration}}</span>
