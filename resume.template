@@ -72,7 +72,6 @@
           <span class="when-closed">Expand all details</span><span class="when-open">Collapse all details</span>
         </button>
       </nav>
-      {{/isHtml}}
 
       <section class="rail-block side-facts">
         <h2 class="rail-title">Languages</h2>
@@ -100,6 +99,7 @@
         <p class="muted">{{interestsLine}}</p>
       </section>
       {{/hasInterests}}
+      {{/isHtml}}
 
     </div>
   </aside>
@@ -108,13 +108,13 @@
 
     <section class="intent" id="intent" aria-label="What I am looking for and what I offer">
       <div class="intent-col">
-        <h2 class="section-title">Looking for</h2>
+        <h2 class="section-title">{{#isPdf}}Objective{{/isPdf}}{{^isPdf}}Looking for{{/isPdf}}</h2>
         <ul class="intent-list">
           {{#lookingFor}}<li>{{{html}}}</li>{{/lookingFor}}
         </ul>
       </div>
       <div class="intent-col">
-        <h2 class="section-title">What I offer</h2>
+        <h2 class="section-title">{{#isPdf}}Key strengths{{/isPdf}}{{^isPdf}}What I offer{{/isPdf}}</h2>
         <ul class="intent-list">
           {{#offering}}
           <li>{{{html}}}
@@ -178,6 +178,37 @@
           {{#lead}}<p class="entry-lead">{{{lead}}}</p>{{/lead}}
           {{#hasKey}}<ul class="highlights">{{#key}}<li>{{{.}}}</li>{{/key}}</ul>{{/hasKey}}
           {{#hasMore}}
+    {{/isHtml}}
+
+    {{#educationEarly}}{{> education}}{{/educationEarly}}
+
+    {{#experience}}
+    <section class="block" id="experience">
+      <h2 class="section-title">Experience</h2>
+      {{#groups}}
+      <div class="employer">
+        {{#employer}}
+{{> entry}}
+        {{/employer}}
+        {{#hasProjects}}
+        <div class="employer-projects">
+          {{#projects}}
+{{> entry}}
+          {{/projects}}
+        </div>
+        {{/hasProjects}}
+      </div>
+      {{/groups}}
+    </section>
+    {{#hasOtherProjects}}
+    <section class="block" id="other-projects">
+      <h2 class="section-title">Personal projects</h2>
+      {{#others}}
+{{> entry}}
+      {{/others}}
+    </section>
+    {{/hasOtherProjects}}
+    {{/experience}}
           <details class="more"{{#isPdf}} open{{/isPdf}}>
             <summary><span class="more-open">{{moreCount}} more details</span><span class="more-close">Hide details</span></summary>
             <div class="more-body">
@@ -187,10 +218,14 @@
             </div>
           </details>
           {{/hasMore}}
+    {{#isHtml}}
           {{#hasKeywords}}<p class="tags">{{#keywords}}<span class="tag">{{.}}</span>{{/keywords}}</p>{{/hasKeywords}}
+    {{/isHtml}}
         </div>
       </article>
       {{/missions}}
+    {{#educationLate}}{{> education}}{{/educationLate}}
+
     </section>
 
     <div class="duo">
@@ -225,28 +260,9 @@
 
     {{#hasCommunity}}
     <section class="block" id="community">
-      <h2 class="section-title">Community</h2>
+      <h2 class="section-title">{{#isPdf}}Volunteering &amp; community{{/isPdf}}{{^isPdf}}Community{{/isPdf}}</h2>
       {{#community}}
-      <article class="entry{{#isLong}} is-long{{/isLong}}" id="{{id}}">
-        <div class="entry-when">
-          <span class="when-range num">{{period.startLabel}} - {{period.endLabel}}</span>
-          <span class="when-dur num">{{period.duration}}</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">{{name}}</h3>
-          <p class="entry-meta">{{#typeLabel}}<span class="type-pill type-{{type}}">{{typeLabel}}</span>{{/typeLabel}}{{role}}</p>
-          {{#lead}}<p class="entry-lead">{{{lead}}}</p>{{/lead}}
-          {{#hasKey}}<ul class="highlights">{{#key}}<li>{{{.}}}</li>{{/key}}</ul>{{/hasKey}}
-          {{#hasMore}}
-          <details class="more"{{#isPdf}} open{{/isPdf}}>
-            <summary><span class="more-open">{{moreCount}} more details</span><span class="more-close">Hide details</span></summary>
-            <div class="more-body">
-              {{#extra.length}}<ul class="highlights">{{#extra}}<li>{{{.}}}</li>{{/extra}}</ul>{{/extra.length}}
-            </div>
-          </details>
-          {{/hasMore}}
-        </div>
-      </article>
+{{> entry}}
       {{/community}}
     </section>
     {{/hasCommunity}}
@@ -256,7 +272,7 @@
 
     {{#hasPublications}}
     <section class="block" id="talks">
-      <h2 class="section-title">Talks &amp; writing</h2>
+      <h2 class="section-title">{{#isPdf}}Talks &amp; publications{{/isPdf}}{{^isPdf}}Talks &amp; writing{{/isPdf}}</h2>
       <ol class="pubs">
         {{#publications}}
         <li class="pub{{#qr}} has-qr{{/qr}}">

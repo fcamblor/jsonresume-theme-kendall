@@ -1,4 +1,4 @@
-@page { size: A4; margin: 13mm 14mm 15mm; }
+@page { size: A4; margin: 13mm 14mm 12mm; }
 
 :root {
   --fs-body: 8.9pt;
@@ -253,3 +253,56 @@ a { text-decoration: none; }
 .is-full .duo .entry-title, .is-full .duo .entry-meta { padding-right: 42mm; }
 /* Long entries (CHEP) stay in one piece in the full PDF */
 .is-full .entry.is-long { break-inside: avoid; }
+
+/* ---- ATS-friendly structure ----
+   Contact runs as one wrapped band (no side-by-side columns that text extractors interleave);
+   languages, education & certifications move to an end section in plain rows. */
+.rail-inner { display: block; }
+.rail-block.contact { display: flex; align-items: baseline; gap: 4mm; }
+.rail-block.contact .rail-title { margin: 0; flex: none; }
+.facts { display: flex; flex-wrap: wrap; gap: .8mm 5mm; }
+
+/* Negative tracking makes Chrome drop the space glyphs of headings in the PDF text layer
+   ("FrédéricCamblor"): keep default tracking on paper. */
+.name, .section-title, .entry-title, .pub-title { letter-spacing: normal; }
+
+/* Timeline rendered as an image in the full PDF */
+.glance-img { display: block; width: 100%; height: auto; margin-top: 2mm; }
+
+/* Experience: employer, then the projects run for it, slightly indented */
+.is-full #experience { break-before: page; padding-top: 0; }
+.is-full #education { padding-top: 3mm; }
+/* Chrome ignores break-after: avoid here: keep the heading with Tornade on a fresh page */
+.is-full #other-projects { break-before: page; padding-top: 0; }
+.is-full #education .section-title { margin-bottom: 1.5mm; }
+.is-full .glance .section-title { margin-bottom: 1mm; }
+.employer > .entry { border-top: 1px solid var(--rule-strong); }
+.employer:first-of-type > .entry { border-top: 0; }
+.employer > .entry .entry-title { font-size: 12pt; }
+.employer-projects { margin-left: 4mm; padding-left: 3.5mm; border-left: 1.5px solid var(--rule); }
+.employer-projects .entry-title { font-size: 10.5pt; }
+.is-condensed .employer > .entry { padding-bottom: 1mm; }
+.is-condensed .employer > .entry .entry-title { font-size: 11pt; }
+.is-condensed .employer-projects .entry-title { font-size: 10pt; }
+
+/* Education, languages & certifications: one row each */
+.fact-rows { display: grid; gap: .8mm; }
+.fact-rows > div { display: grid; grid-template-columns: 44mm minmax(0, 1fr); column-gap: 5mm; padding: .6mm 0; break-inside: avoid; }
+.fact-rows dt { font-weight: 600; font-size: var(--fs-small); }
+.fact-rows dd { margin: 0; font-size: var(--fs-small); color: var(--ink-2); }
+.fact-item + .fact-item::before { content: " · "; color: var(--rule-strong); }
+#education { break-inside: avoid; }
+
+/* Chip separator: Chrome drops clipped or transparent text from the PDF, so on paper it is a
+   discreet visible dot replacing the flex gap. */
+.tags { gap: 1.2mm 0; align-items: center; }
+.tag-sep { position: static; width: auto; height: auto; overflow: visible; clip-path: none; color: var(--rule-strong); font-size: 6pt; }
+
+/* Condensed: community entries side by side, no interests row */
+.is-condensed #community { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 6mm; }
+.is-condensed #community .section-title { grid-column: 1 / -1; }
+.is-condensed #community .entry-title, .is-condensed #community .entry-meta { padding-right: 0; }
+.is-condensed #community .entry-when { position: static; text-align: left; margin-bottom: .3mm; }
+.is-condensed .fact-interests { display: none; }
+/* Condensed: let project entries split between highlights rather than leave page 1 half empty */
+.is-condensed .employer-projects .entry { break-inside: auto; }

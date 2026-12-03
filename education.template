@@ -1,0 +1,9 @@
+    <section class="block" id="education">
+      <h2 class="section-title">Education, languages &amp; certifications</h2>
+      <dl class="fact-rows">
+        <div><dt>Education</dt><dd>{{#education}}<span class="fact-item"><strong>{{studyType}}</strong>, {{institution}}{{#years}}, <span class="num">{{years}}</span>{{/years}}</span>{{/education}}</dd></div>
+        <div><dt>Languages</dt><dd>{{#languages}}<span class="fact-item"><strong>{{language}}</strong>: {{fluency}}</span>{{/languages}}</dd></div>
+        {{#hasCertificates}}<div><dt>Certifications</dt><dd>{{#certificates}}<span class="fact-item"><strong>{{name}}</strong>, {{issuer}}, <span class="num">{{dateLabel}}</span></span>{{/certificates}}</dd></div>{{/hasCertificates}}
+        {{#hasInterests}}<div class="fact-interests"><dt>Interests</dt><dd>{{interestsLine}}</dd></div>{{/hasInterests}}
+      </dl>
+    </section>

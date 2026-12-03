@@ -450,6 +450,12 @@ html { scrollbar-color: var(--rule-strong) transparent; }
   border-radius: 4px;
   padding: 5px 8px;
 }
+/* Separator between chips: invisible, but keeps tags apart for text extraction (ATS, copy-paste) */
+.tag-sep {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: pre;
+}
+.tags { position: relative; }
 .entry-links { margin-top: 14px; font-size: var(--fs-small); }
 .entry-links a + a::before { content: ", "; color: var(--muted); display: inline-block; text-decoration: none; margin-right: .3em; }
 

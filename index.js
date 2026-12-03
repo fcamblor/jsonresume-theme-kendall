@@ -4,6 +4,7 @@ var gravatar = require('gravatar');
 var Mustache = require('mustache');
 var { marked } = require('marked');
 var QRCode = require('qrcode');
+var pdfAssets = require('./lib/pdf-assets');
 
 marked.setOptions({ breaks: true, gfm: true });
 
@@ -202,7 +203,9 @@ function hideMore(entry) {
     entry.hasMore = false;
 }
 
-function profileText(p) {
+function profileText(p, isPdf) {
+    // PDF: bare URLs, which ATS parsers detect (a lone username is not linked to its network).
+    if (isPdf) return p.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
     if (p.username) return p.network.toLowerCase() === 'twitter' ? '@' + p.username : p.username;
     return p.url;
 }
@@ -217,7 +220,27 @@ function itemsHtml(items) {
     });
 }
 
-function render(resume) {
+// PDF layout for ATS parsers: each employer is followed by the projects run for it, so a
+// parser attaches titles and dates to the right company. Employers are ordered by their most
+// recent project (the current AI work comes first). Projects with no employer are listed apart.
+function groupByEmployer(work, missions) {
+    var attached = {};
+    var groups = work.map(function (w) {
+        var shortName = w.rawName.replace(/\s*\(.*\)\s*$/, '');
+        var own = missions.filter(function (m) {
+            var owner = m.employer || m.entity;
+            return owner === w.rawName || owner === shortName || m.rawName === w.rawName;
+        });
+        own.forEach(function (m) { attached[m.id] = true; });
+        var latest = _.max(own.map(function (m) { return m.period.sortKey; }).concat([w.period.sortKey]));
+        return { employer: w, projects: own, hasProjects: own.length > 0, latest: latest };
+    });
+    groups = _.sortBy(groups, 'latest').reverse();
+    var others = missions.filter(function (m) { return !attached[m.id]; });
+    return { groups: groups, others: others };
+}
+
+async function render(resume) {
     var target = process.env.RESUME_TARGET === 'pdf' ? 'pdf' : 'html';
     var variant = target === 'pdf' && process.env.RESUME_PDF_VARIANT === 'condensed' ? 'condensed' : 'full';
     var isPdf = target === 'pdf';
@@ -231,6 +254,7 @@ function render(resume) {
         .map(function (p) {
             var e = buildEntry(p, { prefix: 'mission', defaultType: 'mission', role: (p.roles || []).join(', ') });
             e.rawName = p.name;
+            e.employer = p.employer;
             return e;
         });
 
@@ -256,6 +280,7 @@ function render(resume) {
         .map(function (v) {
             var e = buildEntry(v, { prefix: 'community', defaultType: 'volunteer', role: v.position });
             e.rawName = v.organization;
+            e.url = null;
             return e;
         });
 
@@ -390,6 +415,21 @@ function render(resume) {
         return { name: c.name, issuer: c.issuer, url: c.url, dateLabel: d ? MONTHS[d.m] + ' ' + d.y : '' };
     });
 
+    var experience = isPdf ? groupByEmployer(work, missions) : null;
+    if (experience) {
+        // Projects follow their employer on paper: no "Projects:" link line needed.
+        work.forEach(function (w) { w.hasMissions = false; });
+        experience.groups.forEach(function (g) { g.projects.forEach(function (m) { m.isSub = true; }); });
+    }
+    // Keyword chips carry a separator so text extractors don't merge multi-word tags.
+    [].concat(missions, work, community).forEach(function (e) {
+        e.keywordList = e.keywords.map(function (k, i) { return { name: k, last: i === e.keywords.length - 1 }; });
+    });
+    var timelineImage = isPdf && !isCondensed
+        ? await pdfAssets.timelinePng({ groups: timelineGroups, ticks: ticks, legend: TIMELINE_LEGEND }, 688)
+        : null;
+    var headline = (basics.label || '').split('·')[0].trim();
+
     var location = basics.location || {};
     var view = {
         isPdf: isPdf,
@@ -412,7 +452,7 @@ function render(resume) {
         locationLine: [location.city, location.region ? location.region.replace(/^\(.*?\)\s*/, '') : null].filter(Boolean).join(', '),
         locationNote: (location.region && /^\((.*?)\)/.exec(location.region) || [])[1],
         profiles: (basics.profiles || []).map(function (p) {
-            return { network: p.network === 'Twitter' ? 'X' : p.network, url: p.url, text: profileText(p) };
+            return { network: p.network === 'Twitter' ? 'X' : p.network, url: p.url, text: profileText(p, isPdf) };
         }),
         lookingFor: itemsHtml(extras.looking_for && extras.looking_for.items),
         offering: itemsHtml(extras.offering && extras.offering.items),
