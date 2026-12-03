@@ -501,11 +501,9 @@ module.exports = {
         format: 'A4',
         printBackground: true,
         preferCSSPageSize: true,
-        displayHeaderFooter: true,
-        headerTemplate: '<span></span>',
-        footerTemplate:
-            '<div style="width:100%;padding:0 14mm;font:7px/1 Helvetica,Arial,sans-serif;color:#7a7f8a;display:flex;justify-content:space-between;">' +
-            '<span>Frédéric Camblor · Resume · web version: ' + INTERACTIVE_URL.replace(/^https?:\/\//, '') + '</span>' +
-            '<span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'
+        // No footer: Chrome writes a Puppeteer footer before the page content, so text extractors
+        // read it as the first line of the resume, and a CSS fixed footer overlaps the content of
+        // the following pages. The web link already sits in the masthead.
+        displayHeaderFooter: false
     }
 };
