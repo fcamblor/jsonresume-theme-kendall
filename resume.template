@@ -167,17 +167,17 @@
     <section class="block" id="missions">
       <h2 class="section-title">Projects &amp; products</h2>
       {{#missions}}
-      <article class="entry{{#isLong}} is-long{{/isLong}}" id="{{id}}">
-        <div class="entry-when">
-          <span class="when-range num">{{period.startLabel}} - {{period.endLabel}}</span>
-          <span class="when-dur num">{{period.duration}}</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">{{name}}</h3>
-          <p class="entry-meta">{{#typeLabel}}<span class="type-pill type-{{type}}">{{typeLabel}}</span>{{/typeLabel}}{{role}}{{#entity}}<span class="sep">·</span>{{entity}}{{/entity}}{{#url}}<span class="sep">·</span><a href="{{url}}" target="_blank" rel="noopener">{{urlLabel}}</a>{{/url}}</p>
-          {{#lead}}<p class="entry-lead">{{{lead}}}</p>{{/lead}}
-          {{#hasKey}}<ul class="highlights">{{#key}}<li>{{{.}}}</li>{{/key}}</ul>{{/hasKey}}
-          {{#hasMore}}
+{{> entry}}
+      {{/missions}}
+    </section>
+
+    <div class="duo">
+    <section class="block" id="employment">
+      <h2 class="section-title">Employment</h2>
+      {{#work}}
+{{> entry}}
+      {{/work}}
+    </section>
     {{/isHtml}}
 
     {{#educationEarly}}{{> education}}{{/educationEarly}}
@@ -209,54 +209,6 @@
     </section>
     {{/hasOtherProjects}}
     {{/experience}}
-          <details class="more"{{#isPdf}} open{{/isPdf}}>
-            <summary><span class="more-open">{{moreCount}} more details</span><span class="more-close">Hide details</span></summary>
-            <div class="more-body">
-              {{#extra.length}}<ul class="highlights">{{#extra}}<li>{{{.}}}</li>{{/extra}}</ul>{{/extra.length}}
-              {{#hasLog}}<ol class="log">{{#log}}<li><span class="log-year num">{{year}}</span><span>{{{html}}}</span></li>{{/log}}</ol>{{/hasLog}}
-              {{#skillGroups}}<p class="skill-line"><span class="skill-line-label">{{label}}</span>{{#items}}<span class="tag">{{.}}</span>{{/items}}</p>{{/skillGroups}}
-            </div>
-          </details>
-          {{/hasMore}}
-    {{#isHtml}}
-          {{#hasKeywords}}<p class="tags">{{#keywords}}<span class="tag">{{.}}</span>{{/keywords}}</p>{{/hasKeywords}}
-    {{/isHtml}}
-        </div>
-      </article>
-      {{/missions}}
-    {{#educationLate}}{{> education}}{{/educationLate}}
-
-    </section>
-
-    <div class="duo">
-    <section class="block" id="employment">
-      <h2 class="section-title">Employment</h2>
-      {{#work}}
-      <article class="entry{{#isLong}} is-long{{/isLong}}" id="{{id}}">
-        <div class="entry-when">
-          <span class="when-range num">{{period.startLabel}} - {{period.endLabel}}</span>
-          <span class="when-dur num">{{period.duration}}</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">{{name}}</h3>
-          <p class="entry-meta">{{#typeLabel}}<span class="type-pill type-{{type}}">{{typeLabel}}</span>{{/typeLabel}}{{role}}{{#url}}<span class="sep">·</span><a href="{{url}}" target="_blank" rel="noopener">{{urlLabel}}</a>{{/url}}</p>
-          {{#lead}}<p class="entry-lead">{{{lead}}}</p>{{/lead}}
-          {{#hasKey}}<ul class="highlights">{{#key}}<li>{{{.}}}</li>{{/key}}</ul>{{/hasKey}}
-          {{#hasMore}}
-          <details class="more"{{#isPdf}} open{{/isPdf}}>
-            <summary><span class="more-open">{{moreCount}} more details</span><span class="more-close">Hide details</span></summary>
-            <div class="more-body">
-              {{#extra.length}}<ul class="highlights">{{#extra}}<li>{{{.}}}</li>{{/extra}}</ul>{{/extra.length}}
-              {{#hasLog}}<ol class="log">{{#log}}<li><span class="log-year num">{{year}}</span><span>{{{html}}}</span></li>{{/log}}</ol>{{/hasLog}}
-              {{#skillGroups}}<p class="skill-line"><span class="skill-line-label">{{label}}</span>{{#items}}<span class="tag">{{.}}</span>{{/items}}</p>{{/skillGroups}}
-            </div>
-          </details>
-          {{/hasMore}}
-          {{#hasMissions}}<p class="entry-links"><span class="muted">Projects:</span> {{#missions}}<a href="#{{id}}">{{name}}</a>{{/missions}}</p>{{/hasMissions}}
-        </div>
-      </article>
-      {{/work}}
-    </section>
 
     {{#hasCommunity}}
     <section class="block" id="community">
@@ -266,9 +218,13 @@
       {{/community}}
     </section>
     {{/hasCommunity}}
+    {{#isHtml}}
     </div>
+    {{/isHtml}}
 
     {{#skillsFirst}}{{> skills}}{{/skillsFirst}}
+
+    {{#educationLate}}{{> education}}{{/educationLate}}
 
     {{#hasPublications}}
     <section class="block" id="talks">
