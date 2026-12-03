@@ -304,5 +304,3 @@ a { text-decoration: none; }
 .is-condensed #community .entry-title, .is-condensed #community .entry-meta { padding-right: 0; }
 .is-condensed #community .entry-when { position: static; text-align: left; margin-bottom: .3mm; }
 .is-condensed .fact-interests { display: none; }
-/* Condensed: let project entries split between highlights rather than leave page 1 half empty */
-.is-condensed .employer-projects .entry { break-inside: auto; }

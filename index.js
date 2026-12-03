@@ -46,6 +46,8 @@ var PDF_FILTERS = {
 var CONDENSED = {
     projectsHide: ['ViteMaDose', 'Training Materials Designer and Trainer at 4SH Learning', 'Cinatis', 'Marguerite Mobile'],
     workHideSummary: ['4SH'],
+    // Oldest employer, least relevant for AI roles: its room keeps project entries whole.
+    workHide: ['SQLI'],
     publicationsMax: 0,
     // Highlights kept per project, by index in its non-dated highlights, chosen for
     // relevance to AI engineering roles (ATS keywords + impact), not by position.
@@ -322,6 +324,7 @@ async function render(resume) {
             if (CONDENSED.projectLeads.indexOf(m.rawName) === -1) m.lead = null;
             if (CONDENSED.projectKeywords.indexOf(m.rawName) === -1) { m.keywords = []; m.hasKeywords = false; }
         });
+        work = work.filter(function (w) { return CONDENSED.workHide.indexOf(w.rawName) === -1; });
         work.forEach(function (w) {
             hideHighlights(w);
             if (CONDENSED.workHideSummary.indexOf(w.rawName) !== -1) w.lead = null;
