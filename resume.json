@@ -301,7 +301,8 @@
             "startDate": "2026-10-01",
             "description": "Selfware (software built for my own use): my own Agentic Development Environment (ADE), built since mid-October 2026 and used daily for my own work since end of October 2026. Not public yet.",
             "keywords": [
-                "Rust", "TypeScript", "Agentic engineering", "AI DevEx"
+                "Rust", "TypeScript", "Agentic engineering", "AI DevEx",
+                "OpenAI API", "Anthropic API", "OpenCode API", "Gemini API", "ACP (Agent Client Protocol)"
             ],
             "highlights": [
                 "**Idea-to-use lead time of 10 min to half a day** between a feature idea and using it in my daily ADE",
