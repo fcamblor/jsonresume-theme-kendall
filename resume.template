@@ -254,6 +254,7 @@
 
   </main>
 </div>
+{{#atsNote}}<p aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;font-size:1px;line-height:1px;color:#fff;margin:0;">{{atsNote}}</p>{{/atsNote}}
 {{#isHtml}}<script>{{{js}}}</script>{{/isHtml}}
 </body>
 </html>

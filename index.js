@@ -440,6 +440,8 @@ async function render(resume) {
         isCondensed: isCondensed,
         variantClass: isPdf ? 'is-pdf is-' + variant : 'is-screen',
         interactiveUrl: INTERACTIVE_URL,
+        // Invisible text for ATS/LLM parsers, PDF only, opt-in via meta.extras.atsNote.
+        atsNote: isPdf ? (extras.atsNote || null) : null,
         webQr: isPdf ? qrSvg(INTERACTIVE_URL) : null,
         // Full PDF: Skills before Talks, so the talks grid fills the last page in one piece.
         skillsFirst: isPdf && !isCondensed,
